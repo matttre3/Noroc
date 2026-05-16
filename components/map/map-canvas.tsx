@@ -138,7 +138,7 @@ function addTripLayers(map: Map) {
       paint: {
         "circle-color": "#FCD116",
         "circle-radius": ["step", ["get", "point_count"], 22, 5, 28, 12, 34],
-        "circle-stroke-color": "#002B7F",
+        "circle-stroke-color": "#0B0B0B",
         "circle-stroke-width": 4
       }
     });
@@ -153,7 +153,7 @@ function addTripLayers(map: Map) {
         "text-size": 14
       },
       paint: {
-        "text-color": "#002B7F"
+        "text-color": "#0B0B0B"
       }
     });
 
@@ -165,7 +165,7 @@ function addTripLayers(map: Map) {
       paint: {
         "circle-color": ["case", ["get", "mustDo"], "#FCD116", "#002B7F"],
         "circle-radius": ["case", ["get", "mustDo"], 11, 7],
-        "circle-stroke-color": "#002B7F",
+        "circle-stroke-color": "#0B0B0B",
         "circle-stroke-width": 3
       }
     });
@@ -259,7 +259,7 @@ function updateUserMarker(
   userMarkerRef.current?.remove();
   const element = document.createElement("div");
   element.className =
-    "grid size-8 place-items-center rounded-full border-4 border-yellow bg-blue shadow-[0_0_0_4px_#002B7F,0_0_26px_rgba(206,17,38,0.75)]";
+    "grid size-8 place-items-center rounded-full border-4 border-yellow bg-blue shadow-[0_0_0_4px_#0B0B0B,0_0_26px_rgba(0,43,127,0.65)]";
   element.innerHTML = `<span class="size-2 rounded-full bg-yellow"></span>`;
   userMarkerRef.current = new maplibregl.Marker({ element })
     .setLngLat([coordinates.lng, coordinates.lat])

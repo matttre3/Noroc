@@ -38,7 +38,7 @@ export function BottomNav() {
                 "relative flex min-h-16 flex-col items-center justify-center gap-1 rounded-[1.05rem] border-3 border-transparent text-[0.64rem] font-black uppercase tracking-tight transition",
                 isActive
                   ? "border-ink bg-yellow shadow-brutal-sm"
-                  : "hover:border-ink hover:bg-yellow active:bg-red active:text-yellow"
+                  : "hover:border-ink hover:bg-white active:bg-red active:text-white"
               )}
             >
               {isActive ? (

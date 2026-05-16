@@ -12,9 +12,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#002B7F",
-        paper: "#FCD116",
-        bone: "#FCD116",
+        ink: "#0b0b0b",
+        paper: "#fffdf7",
+        bone: "#f4ecdd",
         blue: "#002B7F",
         yellow: "#FCD116",
         red: "#CE1126",
@@ -22,12 +22,12 @@ const config: Config = {
         lime: "#FCD116",
         pink: "#CE1126",
         mint: "#002B7F",
-        asphalt: "#002B7F"
+        asphalt: "#171717"
       },
       boxShadow: {
-        brutal: "6px 6px 0 #CE1126",
-        "brutal-sm": "3px 3px 0 #CE1126",
-        "brutal-lg": "10px 10px 0 #CE1126",
+        brutal: "6px 6px 0 #0b0b0b",
+        "brutal-sm": "3px 3px 0 #0b0b0b",
+        "brutal-lg": "10px 10px 0 #0b0b0b",
         glow: "0 0 30px rgba(252, 209, 22, 0.88)"
       },
       borderRadius: {

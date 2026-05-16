@@ -55,7 +55,7 @@ export function MiniMapModal() {
                 type="button"
                 aria-label="Chiudi mini mappa"
                 onClick={() => setMiniMapLocation(undefined)}
-                className="grid size-11 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm"
+                className="grid size-11 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm"
               >
                 <X className="size-5" />
               </button>
@@ -66,7 +66,7 @@ export function MiniMapModal() {
                 <DynamicMiniMapCanvas location={location} day={selectedDay} />
               </div>
               <div className="space-y-3">
-                <div className="rounded-brutal border-4 border-ink bg-blue p-4 text-yellow">
+                <div className="rounded-brutal border-4 border-ink bg-blue p-4 text-white">
                   <p className="text-[0.65rem] font-black uppercase tracking-widest">{location.city}</p>
                   <h3 className="font-display text-4xl uppercase leading-none tracking-wide">
                     {location.name}

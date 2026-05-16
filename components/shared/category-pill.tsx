@@ -23,18 +23,18 @@ import type { Category } from "@/types/trip";
 
 const categoryStyles: Record<Category, string> = {
   "MUST DO": "bg-yellow text-ink shadow-glow",
-  CASTLES: "bg-red text-yellow",
-  VIEWPOINTS: "bg-blue text-yellow",
-  FOOD: "bg-red text-yellow",
-  COFFEE: "bg-blue text-yellow",
-  RELAX: "bg-yellow text-ink",
-  NIGHTLIFE: "bg-ink text-yellow",
-  "HIDDEN GEM": "bg-paper text-ink",
+  CASTLES: "bg-red text-white",
+  VIEWPOINTS: "bg-blue text-white",
+  FOOD: "bg-red text-white",
+  COFFEE: "bg-blue text-white",
+  RELAX: "bg-white text-ink",
+  NIGHTLIFE: "bg-ink text-white",
+  "HIDDEN GEM": "bg-white text-ink",
   "PHOTO SPOT": "bg-yellow text-ink",
-  PARKING: "bg-yellow text-ink",
+  PARKING: "bg-white text-ink",
   SCENIC: "bg-yellow text-ink",
-  CITY: "bg-blue text-yellow",
-  CULTURE: "bg-red text-yellow"
+  CITY: "bg-blue text-white",
+  CULTURE: "bg-red text-white"
 };
 
 const categoryLabels: Record<Category, string> = {
@@ -89,5 +89,5 @@ export function CategoryPill({ category, className, compact }: CategoryPillProps
 }
 
 export function getCategoryColor(category: Category) {
-  return categoryStyles[category] ?? "bg-paper text-ink";
+  return categoryStyles[category] ?? "bg-white text-ink";
 }

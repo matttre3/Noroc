@@ -69,7 +69,7 @@ export function LocationDrawer() {
       </button>
 
       <div className="max-h-[78dvh] overflow-y-auto pb-28 no-scrollbar">
-        <div className="m-3 rounded-[1.7rem] border-4 border-ink bg-blue p-5 text-yellow shadow-brutal">
+        <div className="m-3 rounded-[1.7rem] border-4 border-ink bg-blue p-5 text-white shadow-brutal">
           <p className="text-[0.7rem] font-black uppercase tracking-widest">{location.city}</p>
           <h2 className="mt-2 font-display text-5xl uppercase leading-none tracking-wide">
             {location.name}
@@ -87,11 +87,11 @@ export function LocationDrawer() {
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs font-black uppercase">
-            <div className="rounded-brutal border-3 border-ink bg-yellow p-3 shadow-brutal-sm">
+            <div className="rounded-brutal border-3 border-ink bg-white p-3 shadow-brutal-sm">
               <MapPinned className="mb-1 size-5" />
               {formatDistance(distanceKm)}
             </div>
-            <div className="rounded-brutal border-3 border-ink bg-yellow p-3 shadow-brutal-sm">
+            <div className="rounded-brutal border-3 border-ink bg-white p-3 shadow-brutal-sm">
               <Clock3 className="mb-1 size-5" />
               {formatDriveTime(driveMinutes)}
             </div>
@@ -102,7 +102,7 @@ export function LocationDrawer() {
               icon={<Star className="size-5" />}
               label="Priorità"
               value={location.mustDo ? "⭐ Da non perdere" : "Merita uno stop"}
-              tone={location.mustDo ? "bg-yellow" : "bg-yellow"}
+              tone={location.mustDo ? "bg-yellow" : "bg-white"}
             />
             <InfoChip
               icon={<WalletCards className="size-5" />}
@@ -114,17 +114,17 @@ export function LocationDrawer() {
               icon={<Sparkles className="size-5" />}
               label="Meraviglia"
               value={`${location.wonderLevel}/10`}
-              tone="bg-red text-yellow"
+              tone="bg-red text-white"
             />
             <InfoChip
               icon={<Zap className="size-5" />}
               label="Visita"
               value={location.estimatedVisitTime}
-              tone="bg-blue text-yellow"
+              tone="bg-blue text-white"
             />
           </div>
 
-          <div className="rounded-brutal border-4 border-ink bg-yellow p-4 shadow-brutal">
+          <div className="rounded-brutal border-4 border-ink bg-white p-4 shadow-brutal">
             <h3 className="font-display text-3xl uppercase leading-none tracking-wide">
               Nota curata
             </h3>
@@ -148,7 +148,7 @@ export function LocationDrawer() {
             {location.parkingInfo ? (
               <TextBlock title="Parcheggio" text={location.parkingInfo} tone="bg-yellow" />
             ) : null}
-            <div className="rounded-brutal border-3 border-ink bg-yellow p-3">
+            <div className="rounded-brutal border-3 border-ink bg-white p-3">
               <p className="text-[0.68rem] font-black uppercase tracking-widest">Consigli utili</p>
               <ul className="mt-2 space-y-2">
                 {location.tips.map((tip) => (

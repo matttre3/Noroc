@@ -60,7 +60,7 @@ export function SuggestionStack() {
                   type="button"
                   aria-label="Chiudi suggerimenti"
                   onClick={() => setOpen(false)}
-                  className="grid size-11 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                  className="grid size-11 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                 >
                   <X className="size-5" />
                 </button>
@@ -80,7 +80,7 @@ export function SuggestionStack() {
                   transition={{ type: "spring", stiffness: 320, damping: 28 }}
                   className="p-3"
                 >
-                  <div className="rounded-[1.6rem] border-4 border-ink bg-blue p-4 text-yellow">
+                  <div className="rounded-[1.6rem] border-4 border-ink bg-blue p-4 text-white">
                     <p className="text-[0.68rem] font-black uppercase tracking-widest">
                       {active.location.city}
                     </p>
@@ -97,10 +97,10 @@ export function SuggestionStack() {
 
                   <div className="space-y-3 pt-4">
                     <div className="grid grid-cols-2 gap-2 text-xs font-black uppercase">
-                      <div className="rounded-2xl border-3 border-ink bg-yellow p-3">
+                      <div className="rounded-2xl border-3 border-ink bg-white p-3">
                         {formatDistance(active.distanceKm)}
                       </div>
-                      <div className="rounded-2xl border-3 border-ink bg-yellow p-3">
+                      <div className="rounded-2xl border-3 border-ink bg-white p-3">
                         {formatDriveTime(active.driveMinutes)}
                       </div>
                     </div>
@@ -113,7 +113,7 @@ export function SuggestionStack() {
                       <p className="text-sm font-bold leading-snug">{active.reason}</p>
                     </div>
 
-                    <p className="rounded-brutal border-3 border-ink bg-yellow p-3 text-xs font-black uppercase leading-tight">
+                    <p className="rounded-brutal border-3 border-ink bg-white p-3 text-xs font-black uppercase leading-tight">
                       Momento migliore: {active.bestMoment}
                     </p>
 

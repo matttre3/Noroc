@@ -51,7 +51,7 @@ export function DaysScreen() {
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
             className="overflow-hidden rounded-brutal-lg border-4 border-ink bg-paper shadow-brutal-lg"
           >
-            <div className="border-b-4 border-ink bg-blue p-5 text-yellow">
+            <div className="flag-gradient border-b-4 border-ink p-5 text-white">
               <Badge className="mb-3 bg-yellow text-ink">Giorno {route.day}</Badge>
               <h2 className="font-display text-5xl uppercase leading-none tracking-wide">
                 {route.title}
@@ -122,7 +122,7 @@ function RouteStat({
   value: string;
 }) {
   return (
-    <div className="rounded-brutal border-3 border-ink bg-yellow p-3 shadow-brutal-sm">
+    <div className="rounded-brutal border-3 border-ink bg-white p-3 shadow-brutal-sm">
       {icon}
       <p className="mt-1 text-[0.62rem] tracking-widest">{label}</p>
       <p className="leading-tight">{value}</p>
@@ -164,7 +164,7 @@ function DayStopCard({
       <div
         className={cn(
           "relative z-10 grid size-16 place-items-center rounded-full border-4 border-ink font-display text-4xl shadow-brutal-sm",
-          stop.mustDo ? "bg-yellow shadow-glow" : "bg-blue text-yellow"
+          stop.mustDo ? "bg-yellow shadow-glow" : "bg-blue text-white"
         )}
       >
         {stop.mustDo ? "★" : index + 1}
@@ -172,7 +172,7 @@ function DayStopCard({
 
       <div className="min-w-0 space-y-3">
         <div className="grid grid-cols-[6rem_1fr] gap-3">
-          <div className="grid h-24 place-items-center rounded-2xl border-3 border-ink bg-blue p-2 text-center text-yellow">
+          <div className="grid h-24 place-items-center rounded-2xl border-3 border-ink bg-blue p-2 text-center text-white">
             <span className="font-display text-4xl leading-none">{stop.mustDo ? "★" : index + 1}</span>
           </div>
           <div className="min-w-0">
@@ -190,10 +190,10 @@ function DayStopCard({
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-[0.68rem] font-black uppercase">
-          <div className="rounded-2xl border-3 border-ink bg-yellow p-2">
+          <div className="rounded-2xl border-3 border-ink bg-white p-2">
             {previous ? formatDriveTime(driveMinutes) : "Partenza"}
           </div>
-          <div className="rounded-2xl border-3 border-ink bg-yellow p-2">
+          <div className="rounded-2xl border-3 border-ink bg-white p-2">
             {stop.estimatedVisitTime}
           </div>
         </div>

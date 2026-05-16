@@ -25,7 +25,7 @@ export function InfoScreen() {
   return (
     <section className="min-h-[100dvh] px-4 pb-32 safe-pt">
       <div className="mx-auto max-w-5xl space-y-5">
-        <header className="relative overflow-hidden rounded-brutal-lg border-4 border-ink bg-yellow p-4 shadow-brutal-lg">
+        <header className="flag-gradient relative overflow-hidden rounded-brutal-lg border-4 border-ink p-4 text-white shadow-brutal-lg">
           <div className="absolute -right-8 top-4 size-28 rotate-12 rounded-[2rem] border-4 border-ink bg-yellow" />
           <div className="absolute -bottom-8 right-24 size-20 rounded-full border-4 border-ink bg-red" />
           <p className="relative text-[0.7rem] font-black uppercase tracking-widest">
@@ -69,7 +69,7 @@ export function InfoScreen() {
                 className="overflow-hidden rounded-brutal border-4 border-ink bg-paper shadow-brutal"
               >
                 <div className={cn("flex items-center gap-3 border-b-4 border-ink p-4", section.accent)}>
-                  <div className="grid size-12 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm">
+                  <div className="grid size-12 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm">
                     <Icon className="size-6" />
                   </div>
                   <h2 className="font-display text-4xl uppercase leading-none tracking-wide">

@@ -71,7 +71,7 @@ export function NearbyScreen() {
   return (
     <section className="min-h-[100dvh] px-4 pb-32 safe-pt">
       <div className="mx-auto max-w-3xl space-y-5">
-        <header className="rounded-brutal-lg border-4 border-ink bg-yellow p-4 shadow-brutal-lg">
+        <header className="flag-gradient rounded-brutal-lg border-4 border-ink p-4 text-white shadow-brutal-lg">
           <p className="flex items-center gap-2 text-[0.7rem] font-black uppercase tracking-widest">
             <LocateFixed className="size-4" />
             Esplora vicino a te
@@ -86,7 +86,7 @@ export function NearbyScreen() {
 
         <div className="rounded-brutal border-4 border-ink bg-paper p-4 shadow-brutal">
           <div className="flex items-center gap-3">
-            <div className="grid size-12 place-items-center rounded-full border-3 border-ink bg-blue text-yellow">
+            <div className="grid size-12 place-items-center rounded-full border-3 border-ink bg-blue text-white">
               <Compass className="size-6" />
             </div>
             <div>
@@ -201,7 +201,7 @@ function NearbyGroup({
           ))}
         </div>
       ) : (
-        <div className="rounded-brutal border-4 border-ink bg-yellow p-4 text-sm font-black uppercase shadow-brutal">
+        <div className="rounded-brutal border-4 border-ink bg-white p-4 text-sm font-black uppercase shadow-brutal">
           {emptyText}
         </div>
       )}

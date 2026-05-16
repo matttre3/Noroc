@@ -8,8 +8,8 @@
 :root {
   --font-display: "Anton", "Arial Black", "Impact", sans-serif;
   --font-body: "Space Grotesk", "Trebuchet MS", sans-serif;
-  --background: 49 97% 54%;
-  --foreground: 220 100% 25%;
+  --background: 43 100% 98%;
+  --foreground: 0 0% 4%;
   --radius: 1.35rem;
 }
 
@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: #fcd116;
+  background: #fffdf7;
 }
 
 body {
@@ -27,9 +27,10 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    linear-gradient(90deg, rgba(0, 43, 127, 0.16) 0 33%, transparent 33% 66%, rgba(206, 17, 38, 0.16) 66%),
-    linear-gradient(135deg, #fcd116 0%, #fcd116 100%);
-  color: #002b7f;
+    radial-gradient(circle at 6% 8%, rgba(0, 43, 127, 0.16), transparent 22rem),
+    radial-gradient(circle at 94% 6%, rgba(206, 17, 38, 0.15), transparent 20rem),
+    linear-gradient(135deg, #fffdf7 0%, #f4ecdd 100%);
+  color: #0b0b0b;
   font-family: var(--font-body);
 }
 
@@ -74,11 +75,17 @@ input:focus-visible {
 }
 
 .maplibregl-ctrl-attrib {
-  border: 2px solid #002b7f;
+  border: 2px solid #0b0b0b;
   border-radius: 999px;
-  box-shadow: 3px 3px 0 #ce1126;
+  box-shadow: 3px 3px 0 #0b0b0b;
   font-family: var(--font-body);
   font-weight: 800;
+}
+
+.flag-gradient {
+  background:
+    linear-gradient(135deg, rgba(11, 11, 11, 0.28), rgba(11, 11, 11, 0.18)),
+    linear-gradient(135deg, rgba(0, 43, 127, 0.96) 0 40%, rgba(252, 209, 22, 0.96) 40% 68%, rgba(206, 17, 38, 0.96) 68% 100%);
 }
 
 .must-do-marker {

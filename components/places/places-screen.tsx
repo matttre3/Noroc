@@ -61,7 +61,7 @@ export function PlacesScreen() {
   return (
     <section className="min-h-[100dvh] px-4 pb-32 safe-pt">
       <div className="mx-auto max-w-5xl space-y-5">
-        <header className="relative overflow-hidden rounded-brutal-lg border-4 border-ink bg-blue p-4 text-yellow shadow-brutal-lg">
+        <header className="flag-gradient relative overflow-hidden rounded-brutal-lg border-4 border-ink p-4 text-white shadow-brutal-lg">
           <div className="absolute -right-10 -top-10 size-32 rounded-full border-4 border-ink bg-yellow" />
           <div className="absolute -bottom-10 right-12 size-24 rotate-12 rounded-brutal border-4 border-ink bg-red" />
           <p className="relative flex items-center gap-2 text-[0.7rem] font-black uppercase tracking-widest">
@@ -139,7 +139,7 @@ export function PlacesScreen() {
                 onClick={() => setSortMode(mode)}
                 className={cn(
                   "rounded-full border-3 border-ink px-2 py-2 text-[0.62rem] font-black uppercase shadow-brutal-sm",
-                  sortMode === mode ? "bg-yellow" : "bg-yellow"
+                  sortMode === mode ? "bg-yellow" : "bg-white"
                 )}
               >
                 {label}
@@ -177,7 +177,7 @@ export function PlacesScreen() {
             ))}
           </div>
         ) : (
-          <div className="rounded-brutal border-4 border-ink bg-yellow p-5 text-lg font-black uppercase shadow-brutal">
+          <div className="rounded-brutal border-4 border-ink bg-white p-5 text-lg font-black uppercase shadow-brutal">
             Nessuna scheda per questo filtro. Il mazzo è curato, non infinito.
           </div>
         )}

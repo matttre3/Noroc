@@ -51,7 +51,7 @@ export function MapScreen() {
               <div
                 className={cn(
                   "rounded-full border-3 border-ink px-3 py-2 text-right text-[0.62rem] font-black uppercase shadow-brutal-sm",
-                  userLocation ? "bg-yellow" : "bg-yellow"
+                  userLocation ? "bg-yellow" : "bg-white"
                 )}
               >
                 <LocateFixed className="ml-auto size-4" />

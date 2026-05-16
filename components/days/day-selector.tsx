@@ -21,7 +21,7 @@ export function DaySelector() {
             whileTap={{ scale: 0.96, rotate: -1 }}
             className={cn(
               "relative min-w-[10.75rem] snap-start overflow-hidden rounded-brutal border-4 border-ink p-3 text-left shadow-brutal-sm",
-              active ? "bg-yellow" : "bg-yellow"
+              active ? "bg-yellow" : "bg-white"
             )}
           >
             <div

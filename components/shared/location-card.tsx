@@ -59,11 +59,11 @@ export function LocationCard({
         {!compact ? <p className="text-sm font-bold leading-snug">{location.description}</p> : null}
 
         <div className="grid grid-cols-2 gap-2 text-[0.72rem] font-black uppercase">
-          <div className="rounded-2xl border-3 border-ink bg-yellow p-2">
+          <div className="rounded-2xl border-3 border-ink bg-white p-2">
             <MapPinned className="mb-1 size-4" />
             {formatDistance(distanceKm)}
           </div>
-          <div className="rounded-2xl border-3 border-ink bg-yellow p-2">
+          <div className="rounded-2xl border-3 border-ink bg-white p-2">
             <Clock3 className="mb-1 size-4" />
             {formatDriveTime(driveMinutes)}
           </div>

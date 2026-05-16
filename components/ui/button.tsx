@@ -8,13 +8,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-yellow hover:bg-yellow",
-        blue: "bg-blue text-yellow hover:bg-red",
-        pink: "bg-red text-yellow hover:bg-blue",
-        orange: "bg-red text-ink hover:bg-yellow",
-        lime: "bg-yellow text-ink hover:bg-yellow",
-        paper: "bg-paper text-ink hover:bg-yellow",
-        ink: "bg-ink text-yellow hover:bg-blue"
+        default: "bg-yellow hover:bg-paper",
+        blue: "bg-blue text-white hover:bg-red",
+        pink: "bg-red text-white hover:bg-blue",
+        orange: "bg-red text-white hover:bg-yellow hover:text-ink",
+        lime: "bg-yellow text-ink hover:bg-paper",
+        paper: "bg-white text-ink hover:bg-yellow",
+        ink: "bg-ink text-white hover:bg-blue"
       },
       size: {
         default: "h-12 px-5 text-sm",
