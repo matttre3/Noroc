@@ -21,8 +21,6 @@ export const dayRoutes: DayRoute[] = [
       "black-church",
       "la-ceaun"
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
       "Goal: reach Transylvania without entering Bucharest traffic.",
       "Recommended route: Otopeni, Ploiești, Sinaia, Predeal, Brașov.",
@@ -49,8 +47,6 @@ export const dayRoutes: DayRoute[] = [
       "tampa",
       "la-ceaun"
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
       "Do almost everything without the car.",
       "Tâmpa is the weather-dependent highlight.",
@@ -76,8 +72,6 @@ export const dayRoutes: DayRoute[] = [
       "rasnov-fortress",
       "brasov"
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
       "Leave Brașov early and hit Bran before the crowd wave.",
       "Use lunch around Bran or Moieciu as the natural pause.",
@@ -95,8 +89,6 @@ export const dayRoutes: DayRoute[] = [
     driveTime: "3-4.5 hours driving",
     distanceKm: 190,
     stopIds: ["brasov", "sinaia", "peles-castle", "bucharest", "lipscani"],
-    heroImage:
-      "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
       "Peleș is the priority stop on the transfer.",
       "Coffee or lunch in Sinaia keeps the day civilized.",
@@ -105,27 +97,29 @@ export const dayRoutes: DayRoute[] = [
   },
   {
     day: 5,
-    title: "6 Jun · Monumental Bucharest",
-    route: "Parliament → Unirii → Calea Victoriei → Athenaeum → Cărturești",
+    title: "6 Jun · Best Of Bucharest",
+    route: "Parliament → CEC → Stavropoleos → Cărturești → Calea Victoriei",
     color: "#ff7a1a",
     summary:
-      "The capital's big urban day: monumental scale, central boulevards, architecture, bookstores, and cafe stops.",
+      "The capital's strongest city loop: monumental scale, Belle Epoque facades, Old Town details, bookstores, arcades, and dinner options.",
     eta: "Full city day",
     driveTime: "No car recommended",
     distanceKm: 9,
     stopIds: [
       "palace-parliament",
       "piata-unirii",
+      "cec-palace",
+      "stavropoleos-monastery",
+      "carturesti-carusel",
+      "macca-vilacrosse-passage",
       "calea-victoriei",
       "romanian-athenaeum",
-      "carturesti-carusel",
-      "caru-cu-bere"
+      "caru-cu-bere",
+      "manucs-inn"
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
-      "Make this the monument-and-center day.",
-      "Calea Victoriei works best as a slow walk, not a drive.",
+      "Make this the monument-and-center day, but keep it walkable.",
+      "CEC, Stavropoleos, Cărturești, and Macca-Vilacrosse are the high-payoff central cluster.",
       "Book Parliament if you want the interior; otherwise exterior scale is enough."
     ]
   },
@@ -146,8 +140,6 @@ export const dayRoutes: DayRoute[] = [
       "therme-bucuresti",
       "lipscani"
     ],
-    heroImage:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
       "Bucharest works better slow: one monumental day and one relaxed day.",
       "Therme is the best weather-proof option.",
@@ -165,8 +157,6 @@ export const dayRoutes: DayRoute[] = [
     driveTime: "45-75 min to Otopeni depending on traffic",
     distanceKm: 24,
     stopIds: ["calea-victoriei", "romanian-athenaeum", "lipscani", "otopeni-airport"],
-    heroImage:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80&ixlib=rb-4.0.3",
     notes: [
       "Morning: slow breakfast, Calea Victoriei, last shopping.",
       "Lunch: old town or Athenaeum area.",

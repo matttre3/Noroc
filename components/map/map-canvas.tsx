@@ -10,7 +10,9 @@ import { useRoadtripStore } from "@/store/roadtrip-store";
 import type { Location } from "@/types/trip";
 
 const markerBase =
-  "cursor-pointer rounded-full border-4 border-ink px-3 py-2 text-[0.64rem] font-black uppercase shadow-brutal-sm transition hover:scale-105 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+  "inline-flex cursor-pointer items-center justify-center rounded-full border-4 border-ink px-3 py-2 text-[0.64rem] font-black uppercase shadow-brutal-sm transition hover:scale-105 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+
+const LABEL_ZOOM = 14.4;
 
 export function MapCanvas() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -52,6 +54,7 @@ export function MapCanvas() {
       updateGeoJsonSources(map, visibleLocations);
       fitAllLocations(map);
     });
+    map.on("zoom", () => updateMarkerDensity(map, markersRef));
 
     mapRef.current = map;
 
@@ -218,15 +221,21 @@ function renderHtmlMarkers(
     const firstCategory = location.mustDo ? "MUST DO" : location.category[0] ?? "SCENIC";
     element.type = "button";
     element.setAttribute("aria-label", `Open ${location.name}`);
+    element.dataset.mustDo = String(location.mustDo);
+    element.dataset.selected = String(selectedLocationId === location.id);
     element.className = [
       markerBase,
       getCategoryColor(firstCategory),
-      location.mustDo ? "must-do-marker min-w-[8.4rem]" : "min-w-11",
+      "map-place-marker min-w-11 max-w-[9rem]",
+      location.mustDo ? "must-do-marker" : "",
       selectedLocationId === location.id ? "ring-4 ring-pink scale-110" : ""
     ].join(" ");
-    element.innerHTML = location.mustDo
-      ? `<span class="block text-[0.68rem] leading-none">⭐ MUST DO</span><span class="block max-w-[7rem] truncate text-[0.62rem]">${location.name}</span>`
-      : `<span class="block">${shortLabel(location)}</span>`;
+    element.innerHTML = `
+      <span data-marker-icon class="block leading-none">${location.mustDo ? "★" : escapeHtml(shortLabel(location))}</span>
+      <span data-marker-label class="hidden max-w-[7.5rem] truncate text-[0.62rem] leading-none">
+        ${escapeHtml(location.mustDo ? `MUST DO · ${location.name}` : location.name)}
+      </span>
+    `;
     element.addEventListener("click", () => selectLocation(location.id));
 
     const marker = new maplibregl.Marker({
@@ -238,6 +247,8 @@ function renderHtmlMarkers(
 
     markersRef.current.push(marker);
   });
+
+  updateMarkerDensity(map, markersRef);
 }
 
 function updateUserMarker(
@@ -305,6 +316,32 @@ function shortLabel(location: Location) {
   if (location.category.includes("VIEWPOINTS")) return "VIEW";
   if (location.category.includes("CASTLES")) return "CASTLE";
   return location.category[0]?.split(" ")[0] ?? "GO";
+}
+
+function updateMarkerDensity(map: Map, markersRef: MutableRefObject<maplibregl.Marker[]>) {
+  const showLabels = map.getZoom() >= LABEL_ZOOM;
+
+  markersRef.current.forEach((marker) => {
+    const element = marker.getElement();
+    const expanded = showLabels;
+    const label = element.querySelector<HTMLElement>("[data-marker-label]");
+
+    label?.classList.toggle("hidden", !expanded);
+    label?.classList.toggle("block", expanded);
+    element.classList.toggle("gap-1", expanded);
+    element.classList.toggle("min-w-[8.4rem]", expanded && element.dataset.mustDo === "true");
+    element.classList.toggle("min-w-11", !expanded);
+    element.classList.toggle("px-2", !expanded);
+  });
+}
+
+function escapeHtml(text: string) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("\"", "&quot;")
+    .replaceAll("'", "&#039;");
 }
 
 function markersRefCleanup(ref: MutableRefObject<maplibregl.Marker[]>) {

@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight, Clock3, MapPinned, Navigation } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CategoryPill } from "@/components/shared/category-pill";
+import { LocationArt } from "@/components/shared/location-art";
 import { distanceFromUser, estimateDriveMinutes, formatDistance, formatDriveTime } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 import { useRoadtripStore } from "@/store/roadtrip-store";
@@ -43,27 +43,13 @@ export function LocationCard({
       )}
     >
       <div className={cn("relative", compact ? "h-32" : "h-44")}>
-        <Image
-          src={location.images[0]}
-          alt={location.name}
-          fill
-          sizes={compact ? "60vw" : "100vw"}
-          className="object-cover"
+        <LocationArt
+          title={location.name}
+          eyebrow={location.city}
+          mustDo={location.mustDo}
+          compact={compact}
+          className="h-full border-b-4"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent" />
-        {location.mustDo ? (
-          <div className="absolute left-3 top-3">
-            <CategoryPill category="MUST DO" />
-          </div>
-        ) : null}
-        <div className="absolute bottom-3 left-3 right-3 text-white">
-          <div>
-            <p className="text-[0.62rem] font-black uppercase tracking-widest">{location.city}</p>
-            <h3 className="font-display text-3xl uppercase leading-none tracking-wide drop-shadow">
-              {location.name}
-            </h3>
-          </div>
-        </div>
       </div>
 
       <div className={cn("space-y-3", compact ? "p-3" : "p-4")}>

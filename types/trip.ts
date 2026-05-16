@@ -40,7 +40,6 @@ export type Location = {
   nearby: string[];
   googleMapsUrl: string;
   website?: string;
-  images: string[];
   bestTime?: string;
   parkingInfo?: string;
   routeNote?: string;
@@ -57,7 +56,6 @@ export type DayRoute = {
   driveTime: string;
   distanceKm: number;
   stopIds: string[];
-  heroImage: string;
   notes: string[];
 };
 

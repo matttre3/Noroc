@@ -1,11 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { Navigation, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CategoryPill } from "@/components/shared/category-pill";
+import { LocationArt } from "@/components/shared/location-art";
 import { LocationCard } from "@/components/shared/location-card";
 import { locationById } from "@/data/locations";
 import { getNearbyLocations } from "@/lib/geo";
@@ -67,15 +67,13 @@ export function MiniMapModal() {
                 <DynamicMiniMapCanvas location={location} day={selectedDay} />
               </div>
               <div className="space-y-3">
-                <div className="relative h-36 overflow-hidden rounded-brutal border-4 border-ink">
-                  <Image
-                    src={location.images[0]}
-                    alt={location.name}
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                  />
-                </div>
+                <LocationArt
+                  title={location.name}
+                  eyebrow={location.city}
+                  mustDo={location.mustDo}
+                  compact
+                  className="h-36 rounded-brutal border-4"
+                />
                 <div className="flex flex-wrap gap-2">
                   {location.mustDo ? <CategoryPill category="MUST DO" /> : null}
                   {location.category.slice(0, 3).map((category) => (

@@ -1,12 +1,12 @@
 "use client";
 
 import type React from "react";
-import Image from "next/image";
 import { ArrowRight, Clock3, MapPinned, Navigation, Route, Timer } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CategoryPill } from "@/components/shared/category-pill";
+import { LocationArt } from "@/components/shared/location-art";
 import { DaySelector } from "@/components/days/day-selector";
 import { MiniMapModal } from "@/components/days/mini-map-modal";
 import { dayRoutes } from "@/data/itinerary";
@@ -53,21 +53,13 @@ export function DaysScreen() {
             className="overflow-hidden rounded-brutal-lg border-4 border-ink bg-paper shadow-brutal-lg"
           >
             <div className="relative h-56 border-b-4 border-ink">
-              <Image
-                src={route.heroImage}
-                alt={route.title}
-                fill
-                sizes="100vw"
-                className="object-cover"
-                priority
+              <LocationArt
+                title={route.title}
+                eyebrow={route.route}
+                className="h-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
+              <div className="absolute bottom-4 left-4 right-4">
                 <Badge className="mb-2 bg-yellow text-ink">Day {route.day}</Badge>
-                <h2 className="font-display text-5xl uppercase leading-none tracking-wide">
-                  {route.title}
-                </h2>
-                <p className="text-sm font-black uppercase">{route.route}</p>
               </div>
             </div>
 
@@ -184,9 +176,13 @@ function DayStopCard({
 
       <div className="min-w-0 space-y-3">
         <div className="grid grid-cols-[6rem_1fr] gap-3">
-          <div className="relative h-24 overflow-hidden rounded-2xl border-3 border-ink">
-            <Image src={stop.images[0]} alt={stop.name} fill sizes="30vw" className="object-cover" />
-          </div>
+          <LocationArt
+            title={stop.name}
+            eyebrow={stop.city}
+            mustDo={stop.mustDo}
+            compact
+            className="h-24 rounded-2xl border-3"
+          />
           <div className="min-w-0">
             <p className="text-[0.65rem] font-black uppercase tracking-widest">{stop.city}</p>
             <h3 className="font-display text-3xl uppercase leading-none tracking-wide">

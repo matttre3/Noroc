@@ -1,7 +1,6 @@
 "use client";
 
 import type React from "react";
-import Image from "next/image";
 import {
   ArrowUpRight,
   Clock3,
@@ -18,6 +17,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ProgressMeter } from "@/components/ui/progress-meter";
 import { CategoryPill } from "@/components/shared/category-pill";
+import { LocationArt } from "@/components/shared/location-art";
 import { LocationCard } from "@/components/shared/location-card";
 import { locationById } from "@/data/locations";
 import {
@@ -71,28 +71,12 @@ export function LocationDrawer() {
 
       <div className="max-h-[78dvh] overflow-y-auto pb-28 no-scrollbar">
         <div className="relative m-3 h-64 overflow-hidden rounded-[1.7rem] border-4 border-ink">
-          <Image
-            src={location.images[0]}
-            alt={location.name}
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
+          <LocationArt
+            title={location.name}
+            eyebrow={location.city}
+            mustDo={location.mustDo}
+            className="h-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-          <div className="absolute bottom-4 left-4 right-14 text-white">
-            <p className="text-[0.7rem] font-black uppercase tracking-widest">
-              {location.city}
-            </p>
-            <h2 className="font-display text-5xl uppercase leading-none tracking-wide">
-              {location.name}
-            </h2>
-          </div>
-          {location.mustDo ? (
-            <div className="absolute left-4 top-4">
-              <CategoryPill category="MUST DO" />
-            </div>
-          ) : null}
         </div>
 
         <div className="space-y-4 px-4">

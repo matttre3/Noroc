@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight, Navigation, RotateCcw, Sparkles, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CategoryPill } from "@/components/shared/category-pill";
+import { LocationArt } from "@/components/shared/location-art";
 import { getSmartSuggestions } from "@/lib/suggestions";
 import { formatDistance, formatDriveTime } from "@/lib/geo";
 import { useRoadtripStore } from "@/store/roadtrip-store";
@@ -82,28 +82,17 @@ export function SuggestionStack() {
                   className="p-3"
                 >
                   <div className="relative h-60 overflow-hidden rounded-[1.6rem] border-4 border-ink">
-                    <Image
-                      src={active.location.images[0]}
-                      alt={active.location.name}
-                      fill
-                      sizes="100vw"
-                      className="object-cover"
-                      priority
+                    <LocationArt
+                      title={active.location.name}
+                      eyebrow={active.location.city}
+                      mustDo={active.location.mustDo}
+                      className="h-full"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
                     <div className="absolute left-3 top-3 flex flex-wrap gap-2">
                       {active.location.mustDo ? <CategoryPill category="MUST DO" /> : null}
                       {active.location.category.slice(0, 2).map((category) => (
                         <CategoryPill key={category} category={category} compact />
                       ))}
-                    </div>
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <p className="text-[0.68rem] font-black uppercase tracking-widest">
-                        {active.location.city}
-                      </p>
-                      <h3 className="font-display text-5xl uppercase leading-none tracking-wide">
-                        {active.location.name}
-                      </h3>
                     </div>
                   </div>
 
