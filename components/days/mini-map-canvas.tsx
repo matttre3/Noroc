@@ -35,7 +35,7 @@ export function MiniMapCanvas({ location, day }: MiniMapCanvasProps) {
         element.className =
           item.id === location.id
             ? "grid size-12 place-items-center rounded-full border-4 border-ink bg-yellow text-lg shadow-glow"
-            : "grid size-8 place-items-center rounded-full border-3 border-ink bg-white text-xs font-black shadow-brutal-sm";
+            : "grid size-8 place-items-center rounded-full border-3 border-ink bg-yellow text-xs font-black shadow-brutal-sm";
         element.textContent = item.mustDo ? "⭐" : `${routeLocations.indexOf(item) + 1}`;
         new maplibregl.Marker({ element, anchor: "center" })
           .setLngLat([item.coordinates.lng, item.coordinates.lat])

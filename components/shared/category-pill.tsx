@@ -23,18 +23,34 @@ import type { Category } from "@/types/trip";
 
 const categoryStyles: Record<Category, string> = {
   "MUST DO": "bg-yellow text-ink shadow-glow",
-  CASTLES: "bg-pink text-white",
-  VIEWPOINTS: "bg-blue text-white",
-  FOOD: "bg-orange text-ink",
-  COFFEE: "bg-mint text-ink",
-  RELAX: "bg-lime text-ink",
-  NIGHTLIFE: "bg-ink text-white",
+  CASTLES: "bg-red text-yellow",
+  VIEWPOINTS: "bg-blue text-yellow",
+  FOOD: "bg-red text-yellow",
+  COFFEE: "bg-blue text-yellow",
+  RELAX: "bg-yellow text-ink",
+  NIGHTLIFE: "bg-ink text-yellow",
   "HIDDEN GEM": "bg-paper text-ink",
   "PHOTO SPOT": "bg-yellow text-ink",
-  PARKING: "bg-white text-ink",
-  SCENIC: "bg-lime text-ink",
-  CITY: "bg-blue text-white",
-  CULTURE: "bg-pink text-white"
+  PARKING: "bg-yellow text-ink",
+  SCENIC: "bg-yellow text-ink",
+  CITY: "bg-blue text-yellow",
+  CULTURE: "bg-red text-yellow"
+};
+
+const categoryLabels: Record<Category, string> = {
+  "MUST DO": "⭐ Da non perdere",
+  CASTLES: "Castelli",
+  VIEWPOINTS: "Belvedere",
+  FOOD: "Cibo",
+  COFFEE: "Caffè",
+  RELAX: "Relax",
+  NIGHTLIFE: "Sera",
+  "HIDDEN GEM": "Chicca",
+  "PHOTO SPOT": "Foto",
+  PARKING: "Parcheggio",
+  SCENIC: "Scenico",
+  CITY: "Città",
+  CULTURE: "Cultura"
 };
 
 const icons: Record<Category, React.ComponentType<{ className?: string }>> = {
@@ -67,7 +83,7 @@ export function CategoryPill({ category, className, compact }: CategoryPillProps
       className={cn(categoryStyles[category], compact && "px-2 py-0.5 text-[0.58rem]", className)}
     >
       <Icon className={compact ? "size-3" : "size-3.5"} />
-      {category === "MUST DO" ? "⭐ MUST DO" : category}
+      {categoryLabels[category]}
     </Badge>
   );
 }

@@ -25,17 +25,17 @@ export function InfoScreen() {
   return (
     <section className="min-h-[100dvh] px-4 pb-32 safe-pt">
       <div className="mx-auto max-w-5xl space-y-5">
-        <header className="relative overflow-hidden rounded-brutal-lg border-4 border-ink bg-lime p-4 shadow-brutal-lg">
+        <header className="relative overflow-hidden rounded-brutal-lg border-4 border-ink bg-yellow p-4 shadow-brutal-lg">
           <div className="absolute -right-8 top-4 size-28 rotate-12 rounded-[2rem] border-4 border-ink bg-yellow" />
-          <div className="absolute -bottom-8 right-24 size-20 rounded-full border-4 border-ink bg-pink" />
+          <div className="absolute -bottom-8 right-24 size-20 rounded-full border-4 border-ink bg-red" />
           <p className="relative text-[0.7rem] font-black uppercase tracking-widest">
-            Travel utility dashboard
+            Dashboard utile
           </p>
           <h1 className="relative font-display text-6xl uppercase leading-none tracking-wide">
             Info
           </h1>
           <p className="relative mt-2 max-w-2xl text-sm font-bold leading-snug">
-            The boring-but-important roadtrip stuff, made un-boring enough that you might actually use it.
+            Le cose noiose ma importanti del roadtrip, rese abbastanza chiare da usarle davvero.
           </p>
         </header>
 
@@ -43,15 +43,15 @@ export function InfoScreen() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-[0.68rem] font-black uppercase tracking-widest">
-                Suggestion memory
+                Memoria suggerimenti
               </p>
               <p className="text-sm font-black uppercase leading-tight">
-                {dismissedCount} ideas dismissed until reset
+                {dismissedCount} idee nascoste fino al reset
               </p>
             </div>
             <Button variant="orange" onClick={resetSuggestions}>
               <RotateCcw className="size-4" />
-              Reset
+              Ripristina
             </Button>
           </div>
         </div>
@@ -69,7 +69,7 @@ export function InfoScreen() {
                 className="overflow-hidden rounded-brutal border-4 border-ink bg-paper shadow-brutal"
               >
                 <div className={cn("flex items-center gap-3 border-b-4 border-ink p-4", section.accent)}>
-                  <div className="grid size-12 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm">
+                  <div className="grid size-12 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm">
                     <Icon className="size-6" />
                   </div>
                   <h2 className="font-display text-4xl uppercase leading-none tracking-wide">
@@ -90,7 +90,7 @@ export function InfoScreen() {
                             href={item.href}
                             target="_blank"
                             rel="noreferrer"
-                            aria-label={`Open ${item.label}`}
+                            aria-label={`Apri ${item.label}`}
                             className="grid size-10 shrink-0 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                           >
                             <ArrowUpRight className="size-5" />

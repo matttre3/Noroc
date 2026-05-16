@@ -2,12 +2,12 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Noroc Roadtrip",
-  description: "A mobile-first Romania roadtrip companion powered by static curated data.",
+  title: "Noroc · Viaggio in Romania",
+  description: "Compagno mobile-first per un roadtrip in Romania basato su dati locali curati.",
   applicationName: "Noroc",
   appleWebApp: {
     capable: true,
-    title: "Noroc Roadtrip",
+    title: "Noroc Romania",
     statusBarStyle: "black-translucent"
   }
 };
@@ -16,7 +16,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fff8ea"
+  themeColor: "#FCD116"
 };
 
 export default function RootLayout({
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="it">
       <body>{children}</body>
     </html>
   );

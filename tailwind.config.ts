@@ -12,22 +12,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#101010",
-        paper: "#fff8ea",
-        bone: "#f7edda",
-        blue: "#1d6dff",
-        yellow: "#ffd83d",
-        orange: "#ff7a1a",
-        lime: "#b8ff35",
-        pink: "#ff4eb8",
-        mint: "#73ffd4",
-        asphalt: "#282828"
+        ink: "#002B7F",
+        paper: "#FCD116",
+        bone: "#FCD116",
+        blue: "#002B7F",
+        yellow: "#FCD116",
+        red: "#CE1126",
+        orange: "#CE1126",
+        lime: "#FCD116",
+        pink: "#CE1126",
+        mint: "#002B7F",
+        asphalt: "#002B7F"
       },
       boxShadow: {
-        brutal: "6px 6px 0 #101010",
-        "brutal-sm": "3px 3px 0 #101010",
-        "brutal-lg": "10px 10px 0 #101010",
-        glow: "0 0 30px rgba(255, 216, 61, 0.75)"
+        brutal: "6px 6px 0 #CE1126",
+        "brutal-sm": "3px 3px 0 #CE1126",
+        "brutal-lg": "10px 10px 0 #CE1126",
+        glow: "0 0 30px rgba(252, 209, 22, 0.88)"
       },
       borderRadius: {
         brutal: "1.35rem",

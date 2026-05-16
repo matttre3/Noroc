@@ -4,7 +4,6 @@ import { ArrowRight, Navigation, RotateCcw, Sparkles, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CategoryPill } from "@/components/shared/category-pill";
-import { LocationArt } from "@/components/shared/location-art";
 import { getSmartSuggestions } from "@/lib/suggestions";
 import { formatDistance, formatDriveTime } from "@/lib/geo";
 import { useRoadtripStore } from "@/store/roadtrip-store";
@@ -35,7 +34,7 @@ export function SuggestionStack() {
           exit={{ opacity: 0 }}
           role="dialog"
           aria-modal="true"
-          aria-label="Smart roadtrip suggestion"
+          aria-label="Suggerimento intelligente"
         >
           <motion.div
             className="relative w-full max-w-md"
@@ -45,23 +44,23 @@ export function SuggestionStack() {
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
           >
             <div className="absolute -top-5 left-5 z-0 h-20 w-[84%] rotate-[-4deg] rounded-brutal border-4 border-ink bg-blue shadow-brutal" />
-            <div className="absolute -top-2 right-5 z-0 h-20 w-[78%] rotate-[3deg] rounded-brutal border-4 border-ink bg-lime shadow-brutal" />
+            <div className="absolute -top-2 right-5 z-0 h-20 w-[78%] rotate-[3deg] rounded-brutal border-4 border-ink bg-yellow shadow-brutal" />
 
             <div className="relative z-10 overflow-hidden rounded-brutal-lg border-4 border-ink bg-paper shadow-brutal-lg">
               <div className="flex items-center justify-between border-b-4 border-ink bg-yellow px-4 py-3">
                 <div>
                   <p className="text-[0.65rem] font-black uppercase tracking-widest">
-                    Smart suggestion
+                    Suggerimento smart
                   </p>
                   <h2 className="font-display text-4xl uppercase leading-none tracking-wide">
-                    What now?
+                    E adesso?
                   </h2>
                 </div>
                 <button
                   type="button"
-                  aria-label="Close suggestions"
+                  aria-label="Chiudi suggerimenti"
                   onClick={() => setOpen(false)}
-                  className="grid size-11 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                  className="grid size-11 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                 >
                   <X className="size-5" />
                 </button>
@@ -81,14 +80,14 @@ export function SuggestionStack() {
                   transition={{ type: "spring", stiffness: 320, damping: 28 }}
                   className="p-3"
                 >
-                  <div className="relative h-60 overflow-hidden rounded-[1.6rem] border-4 border-ink">
-                    <LocationArt
-                      title={active.location.name}
-                      eyebrow={active.location.city}
-                      mustDo={active.location.mustDo}
-                      className="h-full"
-                    />
-                    <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+                  <div className="rounded-[1.6rem] border-4 border-ink bg-blue p-4 text-yellow">
+                    <p className="text-[0.68rem] font-black uppercase tracking-widest">
+                      {active.location.city}
+                    </p>
+                    <h3 className="font-display text-5xl uppercase leading-none tracking-wide">
+                      {active.location.name}
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
                       {active.location.mustDo ? <CategoryPill category="MUST DO" /> : null}
                       {active.location.category.slice(0, 2).map((category) => (
                         <CategoryPill key={category} category={category} compact />
@@ -98,24 +97,24 @@ export function SuggestionStack() {
 
                   <div className="space-y-3 pt-4">
                     <div className="grid grid-cols-2 gap-2 text-xs font-black uppercase">
-                      <div className="rounded-2xl border-3 border-ink bg-white p-3">
+                      <div className="rounded-2xl border-3 border-ink bg-yellow p-3">
                         {formatDistance(active.distanceKm)}
                       </div>
-                      <div className="rounded-2xl border-3 border-ink bg-white p-3">
+                      <div className="rounded-2xl border-3 border-ink bg-yellow p-3">
                         {formatDriveTime(active.driveMinutes)}
                       </div>
                     </div>
 
-                    <div className="rounded-brutal border-3 border-ink bg-lime p-3">
+                    <div className="rounded-brutal border-3 border-ink bg-yellow p-3">
                       <div className="mb-1 flex items-center gap-2 text-xs font-black uppercase">
                         <Sparkles className="size-4" />
-                        Why it is worth it
+                        Perché vale la deviazione
                       </div>
                       <p className="text-sm font-bold leading-snug">{active.reason}</p>
                     </div>
 
-                    <p className="rounded-brutal border-3 border-ink bg-white p-3 text-xs font-black uppercase leading-tight">
-                      Best moment: {active.bestMoment}
+                    <p className="rounded-brutal border-3 border-ink bg-yellow p-3 text-xs font-black uppercase leading-tight">
+                      Momento migliore: {active.bestMoment}
                     </p>
 
                     <div className="grid grid-cols-[1fr_auto] gap-2">
@@ -128,14 +127,14 @@ export function SuggestionStack() {
                       <Button
                         size="lg"
                         variant="paper"
-                        aria-label={`Show ${active.location.name} on map`}
+                        aria-label={`Mostra ${active.location.name} sulla mappa`}
                         onClick={() => {
                           selectLocation(active.location.id);
                           setActiveTab("map");
                           setOpen(false);
                         }}
                       >
-                        Map
+                        Mappa
                       </Button>
                     </div>
 
@@ -144,11 +143,11 @@ export function SuggestionStack() {
                         variant="orange"
                         onClick={() => dismissSuggestion(active.location.id)}
                       >
-                        Next suggestion
+                        Prossima idea
                         <ArrowRight className="size-4" />
                       </Button>
                       <Button variant="paper" onClick={resetSuggestions}>
-                        Reset
+                        Ripristina
                         <RotateCcw className="size-4" />
                       </Button>
                     </div>
@@ -157,10 +156,10 @@ export function SuggestionStack() {
               ) : (
                 <div className="space-y-4 p-5">
                   <p className="text-lg font-black uppercase leading-tight">
-                    You swiped through every idea. That is impressively decisive.
+                    Hai visto tutte le idee disponibili. Decisione feroce, mi piace.
                   </p>
                   <Button className="w-full" onClick={resetSuggestions}>
-                    Reset suggestions
+                    Ripristina suggerimenti
                     <RotateCcw className="size-4" />
                   </Button>
                 </div>

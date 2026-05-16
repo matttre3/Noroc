@@ -5,7 +5,6 @@ import { Navigation, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CategoryPill } from "@/components/shared/category-pill";
-import { LocationArt } from "@/components/shared/location-art";
 import { LocationCard } from "@/components/shared/location-card";
 import { locationById } from "@/data/locations";
 import { getNearbyLocations } from "@/lib/geo";
@@ -31,7 +30,7 @@ export function MiniMapModal() {
           className="fixed inset-0 z-[65] flex items-end justify-center bg-ink/55 p-3 pb-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={`${location.name} mini map`}
+          aria-label={`Mini mappa di ${location.name}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -43,10 +42,10 @@ export function MiniMapModal() {
             exit={{ y: 120, rotate: 1.5 }}
             transition={{ type: "spring", stiffness: 260, damping: 27 }}
           >
-            <div className="flex items-center justify-between border-b-4 border-ink bg-lime p-3">
+            <div className="flex items-center justify-between border-b-4 border-ink bg-yellow p-3">
               <div>
                 <p className="text-[0.65rem] font-black uppercase tracking-widest">
-                  Route preview · Day {selectedDay}
+                  Anteprima percorso · Giorno {selectedDay}
                 </p>
                 <h2 className="font-display text-4xl uppercase leading-none tracking-wide">
                   {location.name}
@@ -54,9 +53,9 @@ export function MiniMapModal() {
               </div>
               <button
                 type="button"
-                aria-label="Close mini map"
+                aria-label="Chiudi mini mappa"
                 onClick={() => setMiniMapLocation(undefined)}
-                className="grid size-11 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm"
+                className="grid size-11 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm"
               >
                 <X className="size-5" />
               </button>
@@ -67,13 +66,12 @@ export function MiniMapModal() {
                 <DynamicMiniMapCanvas location={location} day={selectedDay} />
               </div>
               <div className="space-y-3">
-                <LocationArt
-                  title={location.name}
-                  eyebrow={location.city}
-                  mustDo={location.mustDo}
-                  compact
-                  className="h-36 rounded-brutal border-4"
-                />
+                <div className="rounded-brutal border-4 border-ink bg-blue p-4 text-yellow">
+                  <p className="text-[0.65rem] font-black uppercase tracking-widest">{location.city}</p>
+                  <h3 className="font-display text-4xl uppercase leading-none tracking-wide">
+                    {location.name}
+                  </h3>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {location.mustDo ? <CategoryPill category="MUST DO" /> : null}
                   {location.category.slice(0, 3).map((category) => (
@@ -84,7 +82,7 @@ export function MiniMapModal() {
                 <Button asChild className="w-full" variant="blue" size="lg">
                   <a href={location.googleMapsUrl} target="_blank" rel="noreferrer">
                     <Navigation className="size-5" />
-                    Directions
+                    Indicazioni
                   </a>
                 </Button>
                 <Button
@@ -97,18 +95,18 @@ export function MiniMapModal() {
                     setMiniMapLocation(undefined);
                   }}
                 >
-                  Open full map drawer
+                  Apri scheda sulla mappa
                 </Button>
               </div>
 
               <div className="md:col-span-2">
                 <p className="mb-2 text-[0.7rem] font-black uppercase tracking-widest">
-                  Nearby from this stop
+                  Vicino a questa tappa
                 </p>
                 <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
                   {getNearbyLocations(location).map((nearbyLocation) => (
                     <div key={nearbyLocation.id} className="w-60 shrink-0">
-                      <LocationCard location={nearbyLocation} compact actionLabel="Open" />
+                      <LocationCard location={nearbyLocation} compact actionLabel="Apri" />
                     </div>
                   ))}
                 </div>

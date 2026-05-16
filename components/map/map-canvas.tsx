@@ -115,7 +115,7 @@ export function MapCanvas() {
 
   return (
     <div className="absolute inset-0">
-      <div ref={containerRef} className="h-full w-full" aria-label="Romania roadtrip map" />
+      <div ref={containerRef} className="h-full w-full" aria-label="Mappa del roadtrip in Romania" />
     </div>
   );
 }
@@ -136,9 +136,9 @@ function addTripLayers(map: Map) {
       source: "trip-locations",
       filter: ["has", "point_count"],
       paint: {
-        "circle-color": "#ffd83d",
+        "circle-color": "#FCD116",
         "circle-radius": ["step", ["get", "point_count"], 22, 5, 28, 12, 34],
-        "circle-stroke-color": "#101010",
+        "circle-stroke-color": "#002B7F",
         "circle-stroke-width": 4
       }
     });
@@ -153,7 +153,7 @@ function addTripLayers(map: Map) {
         "text-size": 14
       },
       paint: {
-        "text-color": "#101010"
+        "text-color": "#002B7F"
       }
     });
 
@@ -163,9 +163,9 @@ function addTripLayers(map: Map) {
       source: "trip-locations",
       filter: ["!", ["has", "point_count"]],
       paint: {
-        "circle-color": ["case", ["get", "mustDo"], "#ffd83d", "#1d6dff"],
+        "circle-color": ["case", ["get", "mustDo"], "#FCD116", "#002B7F"],
         "circle-radius": ["case", ["get", "mustDo"], 11, 7],
-        "circle-stroke-color": "#101010",
+        "circle-stroke-color": "#002B7F",
         "circle-stroke-width": 3
       }
     });
@@ -220,7 +220,7 @@ function renderHtmlMarkers(
     const element = document.createElement("button");
     const firstCategory = location.mustDo ? "MUST DO" : location.category[0] ?? "SCENIC";
     element.type = "button";
-    element.setAttribute("aria-label", `Open ${location.name}`);
+    element.setAttribute("aria-label", `Apri ${location.name}`);
     element.dataset.mustDo = String(location.mustDo);
     element.dataset.selected = String(selectedLocationId === location.id);
     element.className = [
@@ -233,7 +233,7 @@ function renderHtmlMarkers(
     element.innerHTML = `
       <span data-marker-icon class="block leading-none">${location.mustDo ? "★" : escapeHtml(shortLabel(location))}</span>
       <span data-marker-label class="hidden max-w-[7.5rem] truncate text-[0.62rem] leading-none">
-        ${escapeHtml(location.mustDo ? `MUST DO · ${location.name}` : location.name)}
+        ${escapeHtml(location.mustDo ? `DA NON PERDERE · ${location.name}` : location.name)}
       </span>
     `;
     element.addEventListener("click", () => selectLocation(location.id));
@@ -259,8 +259,8 @@ function updateUserMarker(
   userMarkerRef.current?.remove();
   const element = document.createElement("div");
   element.className =
-    "grid size-8 place-items-center rounded-full border-4 border-white bg-blue shadow-[0_0_0_4px_#101010,0_0_26px_rgba(29,109,255,0.75)]";
-  element.innerHTML = `<span class="size-2 rounded-full bg-white"></span>`;
+    "grid size-8 place-items-center rounded-full border-4 border-yellow bg-blue shadow-[0_0_0_4px_#002B7F,0_0_26px_rgba(206,17,38,0.75)]";
+  element.innerHTML = `<span class="size-2 rounded-full bg-yellow"></span>`;
   userMarkerRef.current = new maplibregl.Marker({ element })
     .setLngLat([coordinates.lng, coordinates.lat])
     .addTo(map);

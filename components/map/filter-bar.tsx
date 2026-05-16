@@ -27,9 +27,9 @@ export function FilterBar() {
 
   return (
     <div className="-mx-3 flex min-w-0 items-center gap-2 overflow-x-auto overscroll-x-contain px-3 pb-2 touch-pan-x no-scrollbar">
-      <div className="flex shrink-0 items-center gap-1 rounded-full border-3 border-ink bg-white px-3 py-2 text-[0.65rem] font-black uppercase shadow-brutal-sm">
+      <div className="flex shrink-0 items-center gap-1 rounded-full border-3 border-ink bg-yellow px-3 py-2 text-[0.65rem] font-black uppercase shadow-brutal-sm">
         <SlidersHorizontal className="size-4" />
-        Filters
+        Filtri
       </div>
       {quickFilters.map((category) => {
         const active = activeFilters.includes(category);
@@ -51,10 +51,10 @@ export function FilterBar() {
       {activeFilters.length ? (
         <Button size="sm" variant="ink" onClick={clearFilters} className="shrink-0">
           <X className="size-4" />
-          Clear
+          Pulisci
         </Button>
       ) : null}
-      <span className="sr-only">{categories.length} total categories available</span>
+      <span className="sr-only">{categories.length} categorie totali disponibili</span>
     </div>
   );
 }

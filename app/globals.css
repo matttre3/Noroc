@@ -8,8 +8,8 @@
 :root {
   --font-display: "Anton", "Arial Black", "Impact", sans-serif;
   --font-body: "Space Grotesk", "Trebuchet MS", sans-serif;
-  --background: 41 100% 96%;
-  --foreground: 0 0% 6%;
+  --background: 49 97% 54%;
+  --foreground: 220 100% 25%;
   --radius: 1.35rem;
 }
 
@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: #fff8ea;
+  background: #fcd116;
 }
 
 body {
@@ -27,10 +27,9 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 20% 0%, rgba(255, 78, 184, 0.18), transparent 28rem),
-    radial-gradient(circle at 100% 10%, rgba(29, 109, 255, 0.18), transparent 26rem),
-    linear-gradient(135deg, #fff8ea 0%, #f7edda 46%, #fff8ea 100%);
-  color: #101010;
+    linear-gradient(90deg, rgba(0, 43, 127, 0.16) 0 33%, transparent 33% 66%, rgba(206, 17, 38, 0.16) 66%),
+    linear-gradient(135deg, #fcd116 0%, #fcd116 100%);
+  color: #002b7f;
   font-family: var(--font-body);
 }
 
@@ -44,13 +43,13 @@ select {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 4px solid #1d6dff;
+  outline: 4px solid #002b7f;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #ffd83d;
-  color: #101010;
+  background: #ce1126;
+  color: #fcd116;
 }
 
 .safe-pb {
@@ -75,9 +74,9 @@ input:focus-visible {
 }
 
 .maplibregl-ctrl-attrib {
-  border: 2px solid #101010;
+  border: 2px solid #002b7f;
   border-radius: 999px;
-  box-shadow: 3px 3px 0 #101010;
+  box-shadow: 3px 3px 0 #ce1126;
   font-family: var(--font-body);
   font-weight: 800;
 }
@@ -92,7 +91,7 @@ input:focus-visible {
   inset: -9px;
   content: "";
   border-radius: 999px;
-  background: rgba(255, 216, 61, 0.7);
+  background: rgba(252, 209, 22, 0.78);
   filter: blur(10px);
   animation: pulseStar 1.35s ease-in-out infinite;
   z-index: -1;

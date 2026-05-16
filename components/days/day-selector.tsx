@@ -21,14 +21,14 @@ export function DaySelector() {
             whileTap={{ scale: 0.96, rotate: -1 }}
             className={cn(
               "relative min-w-[10.75rem] snap-start overflow-hidden rounded-brutal border-4 border-ink p-3 text-left shadow-brutal-sm",
-              active ? "bg-yellow" : "bg-white"
+              active ? "bg-yellow" : "bg-yellow"
             )}
           >
             <div
               className="absolute -right-4 -top-4 size-16 rounded-full border-4 border-ink"
               style={{ background: route.color }}
             />
-            <p className="text-[0.65rem] font-black uppercase tracking-widest">Day {route.day}</p>
+            <p className="text-[0.65rem] font-black uppercase tracking-widest">Giorno {route.day}</p>
             <p className="relative z-10 font-display text-3xl uppercase leading-none tracking-wide">
               {route.title}
             </p>

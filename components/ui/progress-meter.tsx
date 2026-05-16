@@ -16,7 +16,7 @@ export function ProgressMeter({ label, value, max = 10, color = "bg-blue" }: Pro
         <span>{label}</span>
         <span>{value}/{max}</span>
       </div>
-      <div className="h-4 overflow-hidden rounded-full border-3 border-ink bg-white">
+      <div className="h-4 overflow-hidden rounded-full border-3 border-ink bg-yellow">
         <div className={cn("h-full rounded-r-full", color)} style={{ width }} />
       </div>
     </div>

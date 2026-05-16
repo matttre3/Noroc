@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CategoryPill } from "@/components/shared/category-pill";
-import { LocationArt } from "@/components/shared/location-art";
 import { DaySelector } from "@/components/days/day-selector";
 import { MiniMapModal } from "@/components/days/mini-map-modal";
 import { dayRoutes } from "@/data/itinerary";
@@ -30,14 +29,14 @@ export function DaysScreen() {
         <header className="rounded-brutal-lg border-4 border-ink bg-paper p-4 shadow-brutal-lg">
           <p className="flex items-center gap-2 text-[0.7rem] font-black uppercase tracking-widest">
             <Route className="size-4" />
-            Roadtrip timeline
+            Timeline del viaggio
           </p>
           <h1 className="font-display text-6xl uppercase leading-none tracking-wide">
-            Days
+            Giorni
           </h1>
           <p className="mt-2 text-sm font-bold leading-snug">
-            Pick a day here to see the real trip order, stops, driving chunks, and notes from
-            the Romania plan.
+            Scegli un giorno per vedere ordine reale, tappe, tempi in auto e note pratiche
+            del viaggio in Romania.
           </p>
         </header>
 
@@ -52,34 +51,31 @@ export function DaysScreen() {
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
             className="overflow-hidden rounded-brutal-lg border-4 border-ink bg-paper shadow-brutal-lg"
           >
-            <div className="relative h-56 border-b-4 border-ink">
-              <LocationArt
-                title={route.title}
-                eyebrow={route.route}
-                className="h-full"
-              />
-              <div className="absolute bottom-4 left-4 right-4">
-                <Badge className="mb-2 bg-yellow text-ink">Day {route.day}</Badge>
-              </div>
+            <div className="border-b-4 border-ink bg-blue p-5 text-yellow">
+              <Badge className="mb-3 bg-yellow text-ink">Giorno {route.day}</Badge>
+              <h2 className="font-display text-5xl uppercase leading-none tracking-wide">
+                {route.title}
+              </h2>
+              <p className="mt-2 text-sm font-black uppercase">{route.route}</p>
             </div>
 
             <div className="space-y-4 p-4">
               <p className="text-sm font-bold leading-snug">{route.summary}</p>
               <div className="grid grid-cols-2 gap-2 text-xs font-black uppercase md:grid-cols-4">
-                <RouteStat icon={<Clock3 className="size-5" />} label="ETA" value={route.eta} />
-                <RouteStat icon={<Timer className="size-5" />} label="Drive" value={route.driveTime} />
+                <RouteStat icon={<Clock3 className="size-5" />} label="Orario" value={route.eta} />
+                <RouteStat icon={<Timer className="size-5" />} label="Guida" value={route.driveTime} />
                 <RouteStat
                   icon={<MapPinned className="size-5" />}
-                  label="Distance"
+                  label="Distanza"
                   value={`${route.distanceKm} km`}
                 />
                 <Button variant="blue" onClick={() => setActiveTab("map")} className="h-full">
-                  Open map
+                  Apri mappa
                   <ArrowRight className="size-4" />
                 </Button>
               </div>
-              <div className="rounded-brutal border-3 border-ink bg-lime p-3">
-                <p className="text-[0.68rem] font-black uppercase tracking-widest">Route notes</p>
+              <div className="rounded-brutal border-3 border-ink bg-yellow p-3">
+                <p className="text-[0.68rem] font-black uppercase tracking-widest">Note del percorso</p>
                 <ul className="mt-2 space-y-1 text-sm font-bold">
                   {route.notes.map((note) => (
                     <li key={note}>• {note}</li>
@@ -93,10 +89,10 @@ export function DaysScreen() {
         <div className="space-y-4">
           <div>
             <p className="text-[0.7rem] font-black uppercase tracking-widest">
-              Suggested order
+              Ordine suggerito
             </p>
             <h2 className="font-display text-5xl uppercase leading-none tracking-wide">
-              Stops
+              Tappe
             </h2>
           </div>
 
@@ -126,7 +122,7 @@ function RouteStat({
   value: string;
 }) {
   return (
-    <div className="rounded-brutal border-3 border-ink bg-white p-3 shadow-brutal-sm">
+    <div className="rounded-brutal border-3 border-ink bg-yellow p-3 shadow-brutal-sm">
       {icon}
       <p className="mt-1 text-[0.62rem] tracking-widest">{label}</p>
       <p className="leading-tight">{value}</p>
@@ -160,7 +156,7 @@ function DayStopCard({
         if (event.key === "Enter" || event.key === " ") setMiniMapLocation(stop.id);
       }}
       whileTap={{ scale: 0.985, rotate: -0.5 }}
-      className="relative grid cursor-pointer grid-cols-[4.25rem_1fr] gap-3 rounded-brutal border-4 border-ink bg-paper p-3 shadow-brutal transition hover:bg-white"
+      className="relative grid cursor-pointer grid-cols-[4.25rem_1fr] gap-3 rounded-brutal border-4 border-ink bg-paper p-3 shadow-brutal transition hover:bg-yellow"
     >
       {!isLast ? (
         <div className="absolute left-[2.95rem] top-20 h-[calc(100%+1rem)] w-1 rounded-full bg-ink" />
@@ -168,7 +164,7 @@ function DayStopCard({
       <div
         className={cn(
           "relative z-10 grid size-16 place-items-center rounded-full border-4 border-ink font-display text-4xl shadow-brutal-sm",
-          stop.mustDo ? "bg-yellow shadow-glow" : "bg-blue text-white"
+          stop.mustDo ? "bg-yellow shadow-glow" : "bg-blue text-yellow"
         )}
       >
         {stop.mustDo ? "★" : index + 1}
@@ -176,13 +172,9 @@ function DayStopCard({
 
       <div className="min-w-0 space-y-3">
         <div className="grid grid-cols-[6rem_1fr] gap-3">
-          <LocationArt
-            title={stop.name}
-            eyebrow={stop.city}
-            mustDo={stop.mustDo}
-            compact
-            className="h-24 rounded-2xl border-3"
-          />
+          <div className="grid h-24 place-items-center rounded-2xl border-3 border-ink bg-blue p-2 text-center text-yellow">
+            <span className="font-display text-4xl leading-none">{stop.mustDo ? "★" : index + 1}</span>
+          </div>
           <div className="min-w-0">
             <p className="text-[0.65rem] font-black uppercase tracking-widest">{stop.city}</p>
             <h3 className="font-display text-3xl uppercase leading-none tracking-wide">
@@ -198,15 +190,15 @@ function DayStopCard({
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-[0.68rem] font-black uppercase">
-          <div className="rounded-2xl border-3 border-ink bg-white p-2">
-            {previous ? formatDriveTime(driveMinutes) : "Start here"}
+          <div className="rounded-2xl border-3 border-ink bg-yellow p-2">
+            {previous ? formatDriveTime(driveMinutes) : "Partenza"}
           </div>
-          <div className="rounded-2xl border-3 border-ink bg-white p-2">
+          <div className="rounded-2xl border-3 border-ink bg-yellow p-2">
             {stop.estimatedVisitTime}
           </div>
         </div>
 
-        <p className="rounded-2xl border-3 border-ink bg-lime p-3 text-xs font-black uppercase leading-tight">
+        <p className="rounded-2xl border-3 border-ink bg-yellow p-3 text-xs font-black uppercase leading-tight">
           {stop.routeNote ?? stop.tips[0]}
         </p>
 

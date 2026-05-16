@@ -15,8 +15,8 @@ const DynamicMapCanvas = dynamic(
     loading: () => (
       <div className="absolute inset-0 grid place-items-center bg-blue">
         <div className="rounded-brutal border-4 border-ink bg-yellow p-5 text-center shadow-brutal">
-          <p className="font-display text-5xl uppercase leading-none">Loading Map</p>
-          <p className="text-xs font-black uppercase">OpenStreetMap tiles warming up</p>
+          <p className="font-display text-5xl uppercase leading-none">Carico mappa</p>
+          <p className="text-xs font-black uppercase">Sto caricando le tile OpenStreetMap</p>
         </div>
       </div>
     )
@@ -42,20 +42,20 @@ export function MapScreen() {
               <div>
                 <p className="flex items-center gap-1 text-[0.68rem] font-black uppercase tracking-widest">
                   <MapPinned className="size-4" />
-                  Romania roadtrip places
+                  Luoghi del roadtrip in Romania
                 </p>
                 <h1 className="font-display text-5xl uppercase leading-none tracking-wide">
-                  Map
+                  Mappa
                 </h1>
               </div>
               <div
                 className={cn(
                   "rounded-full border-3 border-ink px-3 py-2 text-right text-[0.62rem] font-black uppercase shadow-brutal-sm",
-                  userLocation ? "bg-lime" : "bg-yellow"
+                  userLocation ? "bg-yellow" : "bg-yellow"
                 )}
               >
                 <LocateFixed className="ml-auto size-4" />
-                {userLocation ? "GPS Ready" : "GPS Fallback"}
+                {userLocation ? "GPS pronto" : "GPS simulato"}
               </div>
             </div>
           </div>

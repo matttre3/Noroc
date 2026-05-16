@@ -9,11 +9,11 @@ const badgeVariants = cva(
       variant: {
         default: "bg-paper text-ink",
         must: "bg-yellow text-ink shadow-glow",
-        blue: "bg-blue text-white",
-        pink: "bg-pink text-white",
-        orange: "bg-orange text-ink",
-        lime: "bg-lime text-ink",
-        ink: "bg-ink text-white"
+        blue: "bg-blue text-yellow",
+        pink: "bg-red text-yellow",
+        orange: "bg-red text-ink",
+        lime: "bg-yellow text-ink",
+        ink: "bg-ink text-yellow"
       }
     },
     defaultVariants: {

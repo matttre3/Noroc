@@ -32,10 +32,10 @@ export function formatDistance(km: number) {
 }
 
 export function formatDriveTime(minutes: number) {
-  if (minutes < 60) return `${minutes} min drive`;
+  if (minutes < 60) return `${minutes} min in auto`;
   const hours = Math.floor(minutes / 60);
   const mins = minutes % 60;
-  return mins ? `${hours}h ${mins}m drive` : `${hours}h drive`;
+  return mins ? `${hours}h ${mins}m in auto` : `${hours}h in auto`;
 }
 
 export function distanceFromUser(location: Location, userLocation?: Coordinates) {

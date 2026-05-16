@@ -2,101 +2,101 @@ import type { InfoSection } from "@/types/trip";
 
 export const infoSections: InfoSection[] = [
   {
-    title: "Trip Snapshot",
+    title: "Quadro viaggio",
     accent: "bg-yellow",
     items: [
       {
-        label: "Dates",
-        value: "2-8 June · 7 days"
+        label: "Date",
+        value: "2-8 giugno · 7 giorni"
       },
       {
-        label: "Core Route",
-        value: "Otopeni → Brașov → Bran/Fundata → Sinaia/Peleș → Bucharest → Otopeni"
+        label: "Percorso base",
+        value: "Otopeni → Brașov → Bran/Fundata → Sinaia/Peleș → Bucarest → Otopeni"
       },
       {
-        label: "Nights",
-        value: "Brașov 2-5 June · Bucharest 5-8 June"
+        label: "Notti",
+        value: "Brașov 2-5 giugno · Bucarest 5-8 giugno"
       },
       {
-        label: "Car Strategy",
-        value: "Car is key in Transylvania; return it around 5-6 June because Bucharest is easier by foot, metro, or taxi"
+        label: "Strategia auto",
+        value: "Auto fondamentale in Transilvania; riconsegna intorno al 5-6 giugno perché Bucarest è meglio a piedi, metro o taxi"
       }
     ]
   },
   {
-    title: "Hotel Links",
+    title: "Link hotel",
     accent: "bg-blue",
     items: [
       {
         label: "Booking.com",
-        value: "Fast fallback for last-minute stays",
+        value: "Piano B rapido per hotel last minute",
         href: "https://www.booking.com/"
       },
       {
         label: "Google Hotels",
-        value: "Best for map-based price scanning",
+        value: "Comodo per confrontare prezzi direttamente sulla mappa",
         href: "https://www.google.com/travel/hotels"
       },
       {
-        label: "Brașov Base Tip",
-        value: "Stay central if you want dinner and old town walks without driving"
+        label: "Base Brașov",
+        value: "Meglio stare centrali se volete cena e passeggiate senza guidare"
       }
     ]
   },
   {
-    title: "Flight Links",
-    accent: "bg-pink",
+    title: "Voli",
+    accent: "bg-red",
     items: [
       {
-        label: "Outbound Draft",
-        value: "2 June · 07:30 from Bergamo · destination Bucharest Otopeni"
+        label: "Andata bozza",
+        value: "2 giugno · 07:30 da Bergamo · destinazione Bucarest Otopeni"
       },
       {
-        label: "Return Draft",
-        value: "8 June · 20:25 from Bucharest Otopeni · leave city around 17:00-17:15"
+        label: "Ritorno bozza",
+        value: "8 giugno · 20:25 da Bucarest Otopeni · lasciare la città verso 17:00-17:15"
       },
       {
-        label: "Bucharest OTP",
-        value: "Henri Coandă International Airport",
+        label: "Bucarest OTP",
+        value: "Aeroporto internazionale Henri Coandă",
         href: "https://www.bucharestairports.ro/en"
       },
       {
         label: "FlightRadar24",
-        value: "Live arrival/departure sanity check",
+        value: "Controllo live arrivi/partenze",
         href: "https://www.flightradar24.com/"
       }
     ]
   },
   {
-    title: "Emergency",
-    accent: "bg-orange",
+    title: "Emergenze",
+    accent: "bg-red",
     items: [
-      { label: "Emergency Number", value: "112" },
-      { label: "Police", value: "112" },
-      { label: "Ambulance", value: "112" },
-      { label: "Mountain Rescue", value: "Salvamont: 0-SALVAMONT / 0725 826 668" }
+      { label: "Numero emergenze", value: "112" },
+      { label: "Polizia", value: "112" },
+      { label: "Ambulanza", value: "112" },
+      { label: "Soccorso alpino", value: "Salvamont: 0-SALVAMONT / 0725 826 668" }
     ]
   },
   {
-    title: "Road & Parking",
-    accent: "bg-lime",
+    title: "Strade e parcheggi",
+    accent: "bg-yellow",
     items: [
       {
         label: "Rovinietă",
-        value: "Romanian road vignette is required for national roads",
+        value: "La vignetta stradale rumena è richiesta sulle strade nazionali",
         href: "https://www.roviniete.ro/en/"
       },
       {
-        label: "Parking",
-        value: "Look for paid public lots around old towns and castles; keep cash/card backup"
+        label: "Parcheggio",
+        value: "Cercare parcheggi pubblici a pagamento vicino a centri storici e castelli; tenere contanti/carta come backup"
       },
       {
-        label: "Fuel",
-        value: "OMV, Petrom, Rompetrol, MOL are common and reliable"
+        label: "Carburante",
+        value: "OMV, Petrom, Rompetrol e MOL sono comuni e affidabili"
       },
       {
-        label: "Driving Note",
-        value: "Prahova Valley and Bran approaches can slow down heavily on weekends"
+        label: "Nota guida",
+        value: "Valle di Prahova e accessi a Bran possono rallentare molto nel weekend"
       }
     ]
   },
@@ -105,64 +105,64 @@ export const infoSections: InfoSection[] = [
     accent: "bg-yellow",
     items: [
       {
-        label: "Official Site",
-        value: "Tickets, zones, opening hours",
+        label: "Sito ufficiale",
+        value: "Biglietti, zone, orari",
         href: "https://therme.ro/"
       },
       {
-        label: "Packing",
-        value: "Swimwear, flip-flops, waterproof phone pouch, easy change of clothes"
+        label: "Da portare",
+        value: "Costume, ciabatte, custodia waterproof, cambio comodo"
       },
       {
-        label: "When To Go",
-        value: "Rainy day, late evening, or before leaving Bucharest"
+        label: "Quando andare",
+        value: "Giornata piovosa, tarda sera o prima di lasciare Bucarest"
       }
     ]
   },
   {
-    title: "Romanian Phrases",
-    accent: "bg-mint",
+    title: "Frasi romene",
+    accent: "bg-blue",
     items: [
-      { label: "Hello", value: "Bună" },
-      { label: "Thank you", value: "Mulțumesc" },
-      { label: "Cheers", value: "Noroc" },
-      { label: "Please", value: "Vă rog" },
-      { label: "Where is parking?", value: "Unde este parcarea?" }
+      { label: "Ciao", value: "Bună" },
+      { label: "Grazie", value: "Mulțumesc" },
+      { label: "Cin cin", value: "Noroc" },
+      { label: "Per favore", value: "Vă rog" },
+      { label: "Dov'è il parcheggio?", value: "Unde este parcarea?" }
     ]
   },
   {
-    title: "Weather & Apps",
+    title: "Meteo e app",
     accent: "bg-blue",
     items: [
       {
         label: "Meteoblue",
-        value: "Good mountain weather detail",
+        value: "Buon dettaglio meteo per la montagna",
         href: "https://www.meteoblue.com/"
       },
       {
         label: "Google Maps",
-        value: "Save offline areas before mountain days",
+        value: "Salvare aree offline prima dei giorni in montagna",
         href: "https://maps.google.com/"
       },
       {
         label: "Waze",
-        value: "Useful for Romanian traffic and police reports",
+        value: "Utile per traffico rumeno e segnalazioni",
         href: "https://www.waze.com/"
       },
       {
         label: "Bolt / Uber",
-        value: "Useful in Bucharest and sometimes Brașov"
+        value: "Utile a Bucarest e a volte anche a Brașov"
       }
     ]
   },
   {
-    title: "Travel Checklist",
-    accent: "bg-pink",
+    title: "Checklist viaggio",
+    accent: "bg-red",
     items: [
-      { label: "Car", value: "Vignette, charger, sunglasses, water, downloaded maps" },
-      { label: "Mountain", value: "Layers, shoes with grip, rain shell, snacks" },
-      { label: "Castles", value: "Check opening hours and book headline tickets ahead" },
-      { label: "Daily Reset", value: "Pick one must-do and one flexible delight per day" }
+      { label: "Auto", value: "Vignetta, caricatore, occhiali, acqua, mappe scaricate" },
+      { label: "Montagna", value: "Strati, scarpe con grip, guscio pioggia, snack" },
+      { label: "Castelli", value: "Controllare orari e prenotare i biglietti principali" },
+      { label: "Reset giornaliero", value: "Scegliere un must-do e una gioia flessibile al giorno" }
     ]
   }
 ];

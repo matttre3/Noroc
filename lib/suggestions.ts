@@ -58,7 +58,7 @@ export function getSmartSuggestions(context: SuggestionContext): SmartSuggestion
         location,
         score,
         reason: buildReason(location, partOfDay),
-        bestMoment: location.bestTime ?? "When the route has breathing room",
+        bestMoment: location.bestTime ?? "Quando il percorso lascia un po' di respiro",
         distanceKm,
         driveMinutes
       };
@@ -79,24 +79,24 @@ export function getPartOfDay(date: Date) {
 
 function buildReason(location: Location, partOfDay: string) {
   if (location.mustDo) {
-    return "It is one of the trip's highest-priority stops, with a strong payoff for the time it takes.";
+    return "È una delle tappe più importanti del viaggio: alto ritorno per il tempo che richiede.";
   }
 
   if (location.category.includes("COFFEE") && partOfDay === "morning") {
-    return "Morning energy says: caffeinate first, make better roadtrip decisions after.";
+    return "Energia da mattina: prima caffeina, poi decisioni migliori per la strada.";
   }
 
   if (location.category.includes("VIEWPOINTS") && ["afternoon", "evening"].includes(partOfDay)) {
-    return "Light should be getting kinder, which makes this a strong photo-and-breathe stop.";
+    return "La luce dovrebbe diventare più morbida: ottimo momento per foto e respiro.";
   }
 
   if (location.id === "therme-bucuresti") {
-    return "A weather-proof reset button: warm water, palms, and zero castle-queue drama.";
+    return "Pulsante reset anti-meteo: acqua calda, palme e zero code da castello.";
   }
 
   if (location.category.includes("HIDDEN GEM")) {
-    return "Less obvious, more memorable. This is the kind of stop that makes the trip feel yours.";
+    return "Meno ovvio, più memorabile: il tipo di stop che fa sembrare il viaggio vostro.";
   }
 
-  return "A good next move based on distance, timing, and how much wonder it packs per minute.";
+  return "Una buona prossima mossa per distanza, orario e meraviglia per minuto.";
 }

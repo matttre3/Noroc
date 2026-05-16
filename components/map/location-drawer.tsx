@@ -17,7 +17,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ProgressMeter } from "@/components/ui/progress-meter";
 import { CategoryPill } from "@/components/shared/category-pill";
-import { LocationArt } from "@/components/shared/location-art";
 import { LocationCard } from "@/components/shared/location-card";
 import { locationById } from "@/data/locations";
 import {
@@ -47,7 +46,7 @@ export function LocationDrawer() {
       className="fixed inset-x-0 bottom-0 z-40 mx-auto max-h-[82dvh] max-w-3xl overflow-hidden rounded-t-[2rem] border-4 border-b-0 border-ink bg-paper shadow-brutal-lg"
       role="dialog"
       aria-modal="false"
-      aria-label={`${location.name} details`}
+      aria-label={`Dettagli di ${location.name}`}
       initial={{ y: "100%" }}
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
@@ -62,21 +61,22 @@ export function LocationDrawer() {
       <div className="mx-auto mt-3 h-2 w-20 rounded-full border-2 border-ink bg-ink/20" />
       <button
         type="button"
-        aria-label="Close location drawer"
+        aria-label="Chiudi scheda luogo"
         onClick={() => selectLocation(undefined)}
-        className="absolute right-4 top-4 z-20 grid size-11 place-items-center rounded-full border-3 border-ink bg-white shadow-brutal-sm"
+        className="absolute right-4 top-4 z-20 grid size-11 place-items-center rounded-full border-3 border-ink bg-yellow shadow-brutal-sm"
       >
         <X className="size-5" />
       </button>
 
       <div className="max-h-[78dvh] overflow-y-auto pb-28 no-scrollbar">
-        <div className="relative m-3 h-64 overflow-hidden rounded-[1.7rem] border-4 border-ink">
-          <LocationArt
-            title={location.name}
-            eyebrow={location.city}
-            mustDo={location.mustDo}
-            className="h-full"
-          />
+        <div className="m-3 rounded-[1.7rem] border-4 border-ink bg-blue p-5 text-yellow shadow-brutal">
+          <p className="text-[0.7rem] font-black uppercase tracking-widest">{location.city}</p>
+          <h2 className="mt-2 font-display text-5xl uppercase leading-none tracking-wide">
+            {location.name}
+          </h2>
+          <p className="mt-3 text-xs font-black uppercase">
+            Scheda rapida senza immagini finte
+          </p>
         </div>
 
         <div className="space-y-4 px-4">
@@ -87,11 +87,11 @@ export function LocationDrawer() {
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs font-black uppercase">
-            <div className="rounded-brutal border-3 border-ink bg-white p-3 shadow-brutal-sm">
+            <div className="rounded-brutal border-3 border-ink bg-yellow p-3 shadow-brutal-sm">
               <MapPinned className="mb-1 size-5" />
               {formatDistance(distanceKm)}
             </div>
-            <div className="rounded-brutal border-3 border-ink bg-white p-3 shadow-brutal-sm">
+            <div className="rounded-brutal border-3 border-ink bg-yellow p-3 shadow-brutal-sm">
               <Clock3 className="mb-1 size-5" />
               {formatDriveTime(driveMinutes)}
             </div>
@@ -100,60 +100,60 @@ export function LocationDrawer() {
           <div className="grid grid-cols-2 gap-2">
             <InfoChip
               icon={<Star className="size-5" />}
-              label="Priority"
-              value={location.mustDo ? "⭐ MUST DO" : "Worth a look"}
-              tone={location.mustDo ? "bg-yellow" : "bg-white"}
+              label="Priorità"
+              value={location.mustDo ? "⭐ Da non perdere" : "Merita uno stop"}
+              tone={location.mustDo ? "bg-yellow" : "bg-yellow"}
             />
             <InfoChip
               icon={<WalletCards className="size-5" />}
-              label="Cost"
+              label="Costo"
               value={`${location.estimatedCost.min}-${location.estimatedCost.max} ${location.estimatedCost.currency}`}
-              tone="bg-lime"
+              tone="bg-yellow"
             />
             <InfoChip
               icon={<Sparkles className="size-5" />}
-              label="Wonder"
+              label="Meraviglia"
               value={`${location.wonderLevel}/10`}
-              tone="bg-pink text-white"
+              tone="bg-red text-yellow"
             />
             <InfoChip
               icon={<Zap className="size-5" />}
-              label="Visit"
+              label="Visita"
               value={location.estimatedVisitTime}
-              tone="bg-blue text-white"
+              tone="bg-blue text-yellow"
             />
           </div>
 
-          <div className="rounded-brutal border-4 border-ink bg-white p-4 shadow-brutal">
+          <div className="rounded-brutal border-4 border-ink bg-yellow p-4 shadow-brutal">
             <h3 className="font-display text-3xl uppercase leading-none tracking-wide">
-              Curated read
+              Nota curata
             </h3>
             <p className="mt-2 text-sm font-bold leading-snug">{location.description}</p>
           </div>
 
           <div className="grid gap-3">
-            <ProgressMeter label="Fame level" value={location.fameLevel} color="bg-blue" />
-            <ProgressMeter label="Wonder level" value={location.wonderLevel} color="bg-yellow" />
+            <ProgressMeter label="Fama" value={location.fameLevel} color="bg-blue" />
+            <ProgressMeter label="Meraviglia" value={location.wonderLevel} color="bg-yellow" />
             <ProgressMeter
-              label="Touristy level"
+              label="Turistico"
               value={location.touristyLevel}
-              color="bg-orange"
+              color="bg-red"
             />
           </div>
 
           <div className="grid gap-2 text-sm font-bold">
             {location.bestTime ? (
-              <TextBlock title="Best time" text={location.bestTime} tone="bg-lime" />
+              <TextBlock title="Momento migliore" text={location.bestTime} tone="bg-yellow" />
             ) : null}
             {location.parkingInfo ? (
-              <TextBlock title="Parking notes" text={location.parkingInfo} tone="bg-yellow" />
+              <TextBlock title="Parcheggio" text={location.parkingInfo} tone="bg-yellow" />
             ) : null}
-            <div className="rounded-brutal border-3 border-ink bg-white p-3">
-              <p className="text-[0.68rem] font-black uppercase tracking-widest">Useful tips</p>
+            <div className="rounded-brutal border-3 border-ink bg-yellow p-3">
+              <p className="text-[0.68rem] font-black uppercase tracking-widest">Consigli utili</p>
               <ul className="mt-2 space-y-2">
                 {location.tips.map((tip) => (
                   <li key={tip} className="flex gap-2">
-                    <span className="mt-1 size-2 shrink-0 rounded-full bg-pink" />
+                    <span className="mt-1 size-2 shrink-0 rounded-full bg-red" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -165,7 +165,7 @@ export function LocationDrawer() {
             <Button asChild size="lg" variant="blue" className="w-full">
               <a href={location.googleMapsUrl} target="_blank" rel="noreferrer">
                 <Navigation className="size-5" />
-                Open in Google Maps
+                Apri in Google Maps
                 <ArrowUpRight className="size-5" />
               </a>
             </Button>
@@ -173,11 +173,11 @@ export function LocationDrawer() {
               <Button asChild={Boolean(location.website)} size="lg" variant="paper" disabled={!location.website}>
                 {location.website ? (
                   <a href={location.website} target="_blank" rel="noreferrer">
-                    Website
+                    Sito
                     <ExternalLink className="size-4" />
                   </a>
                 ) : (
-                  <span>Website</span>
+                  <span>Sito</span>
                 )}
               </Button>
               <Button
@@ -188,22 +188,22 @@ export function LocationDrawer() {
                   selectLocation(undefined);
                 }}
               >
-                Show Nearby
+                Vedi vicini
               </Button>
             </div>
           </div>
 
           <section className="space-y-3">
             <div>
-              <p className="text-[0.68rem] font-black uppercase tracking-widest">Nearby stack</p>
+              <p className="text-[0.68rem] font-black uppercase tracking-widest">Vicino a qui</p>
               <h3 className="font-display text-4xl uppercase leading-none tracking-wide">
-                Around here
+                Intorno
               </h3>
             </div>
             <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-4 no-scrollbar">
               {nearby.map((nearbyLocation) => (
                 <div key={nearbyLocation.id} className="w-64 shrink-0">
-                  <LocationCard location={nearbyLocation} compact actionLabel="Open" />
+                  <LocationCard location={nearbyLocation} compact actionLabel="Apri" />
                 </div>
               ))}
             </div>

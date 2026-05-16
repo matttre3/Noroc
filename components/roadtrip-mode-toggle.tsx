@@ -20,22 +20,22 @@ export function RoadtripModeToggle({ className }: RoadtripModeToggleProps) {
       onClick={() => setRoadtripMode(!enabled)}
       className={cn(
         "flex min-h-14 items-center gap-3 rounded-full border-4 border-ink bg-paper px-3 py-2 text-left shadow-brutal transition active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
-        enabled && "bg-lime",
+        enabled && "bg-yellow",
         className
       )}
     >
-      <span className="grid size-10 place-items-center rounded-full border-3 border-ink bg-blue text-white">
+      <span className="grid size-10 place-items-center rounded-full border-3 border-ink bg-blue text-yellow">
         {enabled ? <Gauge className="size-5" /> : <Route className="size-5" />}
       </span>
       <span className="flex-1">
         <span className="block text-[0.62rem] font-black uppercase tracking-widest">
-          Roadtrip Mode
+          Modalità roadtrip
         </span>
         <span className="block text-xs font-black uppercase leading-tight">
-          {enabled ? "Live copilot route focus" : "All discoveries visible"}
+          {enabled ? "Focus sul percorso" : "Tutte le scoperte visibili"}
         </span>
       </span>
-      <span className="relative h-8 w-14 rounded-full border-3 border-ink bg-white">
+      <span className="relative h-8 w-14 rounded-full border-3 border-ink bg-yellow">
         <motion.span
           className="absolute top-0.5 grid size-6 place-items-center rounded-full border-2 border-ink bg-yellow text-[0.6rem] font-black"
           animate={{ x: enabled ? 24 : 3 }}

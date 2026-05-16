@@ -19,70 +19,73 @@ export const categories: Category[] = [
 const directions = (lat: number, lng: number) =>
   `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 
+const makeLocation = (location: Omit<Location, "googleMapsUrl">): Location => ({
+  ...location,
+  googleMapsUrl: directions(location.coordinates.lat, location.coordinates.lng)
+});
+
 export const locations: Location[] = [
-  {
+  makeLocation({
     id: "bucharest",
-    name: "Bucharest",
-    city: "Bucharest",
+    name: "Bucarest",
+    city: "Bucarest",
     day: 4,
     category: ["CITY", "CULTURE", "NIGHTLIFE"],
     coordinates: { lat: 44.4268, lng: 26.1025 },
     description:
-      "Romania's capital is a high-contrast launchpad: Belle Epoque corners, monumental avenues, smoky old-town bars, and leafy parks all within quick hops.",
+      "Capitale piena di contrasti: boulevard monumentali, angoli Belle Epoque, parchi grandi e un centro storico comodo per una sera vivace.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 7,
     touristyLevel: 7,
     estimatedCost: { min: 0, max: 35, currency: "EUR" },
-    estimatedVisitTime: "Half day to 1 day",
+    estimatedVisitTime: "Mezza giornata / 1 giorno",
     tips: [
-      "Use rideshare for cross-city hops; traffic can be spiky.",
-      "Start central, then fan out to parks or Therme depending on weather.",
-      "Old Town is best for a short evening wander, not a full day."
+      "Per attraversare la città conviene Bolt/Uber: il traffico cambia velocemente.",
+      "Tenere il centro come base e poi spostarsi verso parchi o Therme.",
+      "Lipscani è perfetta a piccole dosi, soprattutto la sera."
     ],
     nearby: ["calea-victoriei", "romanian-athenaeum", "stavropoleos-monastery", "cec-palace"],
-    googleMapsUrl: directions(44.4268, 26.1025),
-    bestTime: "Late afternoon into evening",
-    parkingInfo: "Central paid parking exists, but walking plus rideshare is usually smoother.",
-    routeNote: "Best used as the trip start and utility base.",
+    bestTime: "Tardo pomeriggio e sera",
+    parkingInfo: "Meglio parcheggi centrali o rideshare: girare in auto nel centro fa perdere tempo.",
+    routeNote: "Base urbana del viaggio e punto pratico per gli ultimi giorni.",
     scenicValue: 6
-  },
-  {
+  }),
+  makeLocation({
     id: "calea-victoriei",
     name: "Calea Victoriei",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 5,
     category: ["CITY", "CULTURE", "PHOTO SPOT", "FOOD"],
     coordinates: { lat: 44.4397, lng: 26.0963 },
     description:
-      "A walkable ribbon of cafes, palaces, museums, and architectural drama. Perfect for a first taste of Bucharest without over-planning.",
+      "La passeggiata più elegante di Bucarest: palazzi, caffè, musei e scorci fotogenici senza bisogno di pianificare troppo.",
     mustDo: true,
     fameLevel: 8,
     wonderLevel: 8,
     touristyLevel: 6,
     estimatedCost: { min: 0, max: 18, currency: "EUR" },
-    estimatedVisitTime: "1.5-3 hours",
+    estimatedVisitTime: "1,5-3 ore",
     tips: [
-      "Walk north to south for the best city reveal.",
-      "Duck into side streets for quieter cafes.",
-      "Weekend pedestrian hours make it feel festival-like."
+      "Camminarla da nord a sud dà una bella progressione urbana.",
+      "Le vie laterali sono buone per caffè più tranquilli.",
+      "Nel weekend può diventare pedonale e molto viva."
     ],
     nearby: ["romanian-athenaeum", "cec-palace", "macca-vilacrosse-passage", "lipscani"],
-    googleMapsUrl: directions(44.4397, 26.0963),
-    bestTime: "Golden hour or weekend afternoon",
-    parkingInfo: "Use underground or street paid parking nearby; spots rotate quickly.",
-    routeNote: "Easy first stop before Old Town.",
+    bestTime: "Golden hour o pomeriggio del weekend",
+    parkingInfo: "Usare garage o parcheggi a pagamento vicini, non cercare il posto perfetto.",
+    routeNote: "Asse centrale per collegare Athenaeum, CEC e centro storico.",
     scenicValue: 8
-  },
-  {
+  }),
+  makeLocation({
     id: "romanian-athenaeum",
-    name: "Romanian Athenaeum",
-    city: "Bucharest",
+    name: "Ateneo Romeno",
+    city: "Bucarest",
     day: 5,
     category: ["CULTURE", "PHOTO SPOT", "MUST DO"],
     coordinates: { lat: 44.441, lng: 26.0977 },
     description:
-      "A jewel-box concert hall with a domed exterior that makes Bucharest feel suddenly grand and cinematic.",
+      "Sala da concerto iconica con cupola, colonne e un giardino frontale molto pulito per foto rapide.",
     mustDo: true,
     fameLevel: 8,
     wonderLevel: 9,
@@ -90,74 +93,71 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 12, currency: "EUR" },
     estimatedVisitTime: "30-60 min",
     tips: [
-      "Check the program if you want a memorable evening concert.",
-      "The front garden is a clean photo angle.",
-      "Pair it with Calea Victoriei rather than making a separate drive."
+      "Controllare il programma se volete un concerto serale memorabile.",
+      "La foto migliore è dal giardino davanti.",
+      "Ha senso insieme a Calea Victoriei, non come spostamento separato."
     ],
     nearby: ["calea-victoriei", "origo-coffee", "cismigiu", "cec-palace"],
-    googleMapsUrl: directions(44.441, 26.0977),
     website: "https://www.fge.org.ro/",
-    bestTime: "Morning for calm photos; evening for concerts",
-    parkingInfo: "Paid street parking nearby; avoid peak evening arrival by car.",
-    routeNote: "A compact highlight on the central walk.",
+    bestTime: "Mattina per foto calme, sera per concerti",
+    parkingInfo: "Parcheggi a pagamento in zona, ma meglio arrivare a piedi o taxi.",
+    routeNote: "Highlight elegante nella passeggiata centrale.",
     scenicValue: 8
-  },
-  {
+  }),
+  makeLocation({
     id: "lipscani",
-    name: "Lipscani Old Town",
-    city: "Bucharest",
+    name: "Lipscani / Centro storico",
+    city: "Bucarest",
     day: 4,
     category: ["NIGHTLIFE", "CITY", "FOOD", "PHOTO SPOT"],
     coordinates: { lat: 44.4318, lng: 26.1001 },
     description:
-      "A dense old-town maze of terraces, courtyards, old merchant lanes, and late-night energy. Best consumed in short, lively doses.",
+      "Reticolo di strade, terrazze, cortili e locali. Molto turistico, ma perfetto per una prima sera senza complicarsi.",
     mustDo: false,
     fameLevel: 9,
     wonderLevel: 6,
     touristyLevel: 9,
     estimatedCost: { min: 8, max: 35, currency: "EUR" },
-    estimatedVisitTime: "1-3 hours",
+    estimatedVisitTime: "1-3 ore",
     tips: [
-      "Choose one good dinner stop instead of wandering hungry.",
-      "Keep valuables close in the densest nightlife streets.",
-      "Early evening is more charming than midnight if you want photos."
+      "Scegliere un posto buono per cena invece di vagare affamati.",
+      "Tenere d'occhio borse e telefoni nelle vie più dense.",
+      "Prima serata è più piacevole di notte fonda."
     ],
     nearby: ["stavropoleos-monastery", "carturesti-carusel", "macca-vilacrosse-passage", "caru-cu-bere"],
-    googleMapsUrl: directions(44.4318, 26.1001),
-    bestTime: "Early evening",
-    parkingInfo: "Do not fight Old Town parking; use a central garage or rideshare.",
-    routeNote: "Evening add-on after the architectural core.",
+    bestTime: "Sera presto",
+    parkingInfo: "Non lottare con il parcheggio in centro storico: taxi o garage centrale.",
+    routeNote: "Add-on serale dopo arrivo o monumenti.",
     scenicValue: 6
-  },
-  {
+  }),
+  makeLocation({
     id: "palace-parliament",
-    name: "Palace of Parliament",
-    city: "Bucharest",
+    name: "Palazzo del Parlamento",
+    city: "Bucarest",
     day: 5,
     category: ["CULTURE", "PHOTO SPOT", "MUST DO"],
     coordinates: { lat: 44.4275, lng: 26.0875 },
     description:
-      "Colossal, controversial, and impossible to ignore. The scale is the point: it recalibrates your sense of Bucharest instantly.",
+      "Enorme, controverso, impossibile da ignorare. Anche solo da fuori spiega la scala monumentale di Bucarest.",
     mustDo: true,
     fameLevel: 10,
     wonderLevel: 8,
     touristyLevel: 8,
     estimatedCost: { min: 0, max: 16, currency: "EUR" },
-    estimatedVisitTime: "45 min outside, 1.5-2 hours with tour",
+    estimatedVisitTime: "45 min fuori / 1,5-2 ore con tour",
     tips: [
-      "Book tours ahead if you want inside access.",
-      "Bring ID for official tours.",
-      "The exterior is enough if the day is already packed."
+      "Prenotare se volete entrare.",
+      "Portare documento per i tour ufficiali.",
+      "Se la giornata è piena, l'esterno basta."
     ],
     nearby: ["cec-palace", "cismigiu", "calea-victoriei", "stavropoleos-monastery"],
-    googleMapsUrl: directions(44.4275, 26.0875),
     website: "https://cic.cdep.ro/",
-    bestTime: "Morning for tours, sunset for exterior scale",
-    parkingInfo: "Paid parking areas exist around Izvor and Constitution Square.",
-    routeNote: "A landmark punctuation mark before dinner.",
+    bestTime: "Mattina per tour, tramonto per esterno",
+    parkingInfo: "Parcheggi a pagamento intorno a Izvor e Piața Constituției.",
+    routeNote: "Tappa monumentale prima del cluster CEC/Old Town.",
     scenicValue: 7
-  },
-  {
+  }),
+  makeLocation({
     id: "therme-bucuresti",
     name: "Therme București",
     city: "Balotești",
@@ -165,62 +165,60 @@ export const locations: Location[] = [
     category: ["RELAX", "MUST DO"],
     coordinates: { lat: 44.6039, lng: 26.0787 },
     description:
-      "A giant tropical spa complex near the airport: warm pools, palm trees, saunas, and a perfect weather-proof reset before mountain roads.",
+      "Grande complesso termale vicino all'aeroporto: piscine calde, palme, saune e reset perfetto se piove o siete stanchi.",
     mustDo: true,
     fameLevel: 9,
     wonderLevel: 8,
     touristyLevel: 8,
     estimatedCost: { min: 18, max: 45, currency: "EUR" },
-    estimatedVisitTime: "3-5 hours",
+    estimatedVisitTime: "3-5 ore",
     tips: [
-      "Go early or late to avoid peak family rush.",
-      "Pack swimwear and flip-flops in an easy-access bag.",
-      "This is the best rainy-day swap in the whole route."
+      "Andare presto o tardi per evitare il picco famiglie.",
+      "Costume e ciabatte in borsa facile da prendere.",
+      "È lo swap migliore se il meteo rovina i piani."
     ],
-    nearby: ["bucharest", "herastrau", "origo-coffee", "calea-victoriei"],
-    googleMapsUrl: directions(44.6039, 26.0787),
+    nearby: ["bucharest", "herastrau", "otopeni-airport", "calea-victoriei"],
     website: "https://therme.ro/",
-    bestTime: "Rainy day, late evening, or pre-mountain reset",
-    parkingInfo: "Large on-site parking; arrival flow is straightforward.",
-    routeNote: "Easy stop north of Bucharest before heading to the Prahova Valley.",
+    bestTime: "Pioggia, tarda sera o reset pre-partenza",
+    parkingInfo: "Parcheggio grande in loco.",
+    routeNote: "Pulsante reset vicino a Otopeni.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "herastrau",
-    name: "Herăstrău Park",
-    city: "Bucharest",
+    name: "Parco Herăstrău",
+    city: "Bucarest",
     day: 6,
     category: ["RELAX", "FOOD", "PHOTO SPOT"],
     coordinates: { lat: 44.47, lng: 26.0822 },
     description:
-      "A big lake park for decompression, terrace lunches, and an easy breath of green after downtown traffic.",
+      "Grande parco sul lago, buono per decomprimere dopo traffico e monumenti.",
     mustDo: false,
     fameLevel: 7,
     wonderLevel: 6,
     touristyLevel: 5,
     estimatedCost: { min: 0, max: 22, currency: "EUR" },
-    estimatedVisitTime: "1-2 hours",
+    estimatedVisitTime: "1-2 ore",
     tips: [
-      "Use it when the city feels too loud.",
-      "Lake-edge terraces are good for a lazy lunch.",
-      "Works well before or after Therme."
+      "Usarlo quando la città sembra troppo rumorosa.",
+      "Le terrazze sul lago funzionano per pranzo lento.",
+      "Sta bene prima o dopo Village Museum."
     ],
-    nearby: ["therme-bucuresti", "calea-victoriei", "origo-coffee", "romanian-athenaeum"],
-    googleMapsUrl: directions(44.47, 26.0822),
-    bestTime: "Late morning or sunset",
-    parkingInfo: "Paid parking around the park; weekends are busier.",
-    routeNote: "A soft city buffer before the drive north.",
+    nearby: ["village-museum", "arcul-triumf", "therme-bucuresti", "calea-victoriei"],
+    bestTime: "Tarda mattina o tramonto",
+    parkingInfo: "Parcheggi a pagamento intorno al parco, weekend più pieno.",
+    routeNote: "Buffer verde nel giorno rilassato.",
     scenicValue: 6
-  },
-  {
+  }),
+  makeLocation({
     id: "origo-coffee",
     name: "Origo Coffee",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 5,
     category: ["COFFEE", "FOOD", "HIDDEN GEM"],
     coordinates: { lat: 44.4334, lng: 26.0945 },
     description:
-      "A respected specialty coffee stop with a serious-but-friendly vibe. Ideal for plotting the next move without losing momentum.",
+      "Specialty coffee solido e centrale, perfetto per decidere la prossima mossa senza perdere ritmo.",
     mustDo: false,
     fameLevel: 7,
     wonderLevel: 6,
@@ -228,27 +226,26 @@ export const locations: Location[] = [
     estimatedCost: { min: 3, max: 12, currency: "EUR" },
     estimatedVisitTime: "25-45 min",
     tips: [
-      "Great morning anchor before Calea Victoriei.",
-      "Small interior; do not rely on long laptop time.",
-      "Grab beans if you want a useful souvenir."
+      "Ottimo anchor mattutino prima di Calea Victoriei.",
+      "Spazio piccolo: non contare su lunghe soste.",
+      "Prendere chicchi se volete un souvenir utile."
     ],
-    nearby: ["calea-victoriei", "romanian-athenaeum", "lipscani", "cismigiu"],
-    googleMapsUrl: directions(44.4334, 26.0945),
+    nearby: ["calea-victoriei", "romanian-athenaeum", "cismigiu", "lipscani"],
     website: "https://origocoffee.ro/",
-    bestTime: "Morning",
-    parkingInfo: "Street parking nearby is limited; better on foot from the center.",
-    routeNote: "Caffeine checkpoint before the day opens up.",
+    bestTime: "Mattina",
+    parkingInfo: "Parcheggio scarso: meglio a piedi dal centro.",
+    routeNote: "Checkpoint caffeina nel loop centrale.",
     scenicValue: 4
-  },
-  {
+  }),
+  makeLocation({
     id: "cismigiu",
-    name: "Cișmigiu Gardens",
-    city: "Bucharest",
+    name: "Giardini Cișmigiu",
+    city: "Bucarest",
     day: 5,
     category: ["RELAX", "PHOTO SPOT", "HIDDEN GEM"],
     coordinates: { lat: 44.4368, lng: 26.0901 },
     description:
-      "A romantic, slightly old-world garden near the center. Good for a quiet reset between big-city landmarks.",
+      "Giardino storico romantico e centrale, utile come pausa all'ombra tra monumenti.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 6,
@@ -256,46 +253,44 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 6, currency: "EUR" },
     estimatedVisitTime: "30-75 min",
     tips: [
-      "Use it as a shade break in summer.",
-      "Great with a takeaway coffee.",
-      "The lake paths are the calmest part."
+      "Buono con un caffè da asporto.",
+      "Il lago è la parte più calma.",
+      "Perfetto se il gruppo vuole rallentare."
     ],
     nearby: ["palace-parliament", "calea-victoriei", "romanian-athenaeum", "origo-coffee"],
-    googleMapsUrl: directions(44.4368, 26.0901),
-    bestTime: "Morning shade or late afternoon",
-    parkingInfo: "Use central paid parking and walk in.",
-    routeNote: "A low-friction pause near the central route.",
+    bestTime: "Mattina o tardo pomeriggio",
+    parkingInfo: "Parcheggio centrale a pagamento e poi a piedi.",
+    routeNote: "Pausa a bassa frizione nel centro.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "caru-cu-bere",
     name: "Caru' cu Bere",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 5,
     category: ["FOOD", "CULTURE", "NIGHTLIFE"],
     coordinates: { lat: 44.4317, lng: 26.0989 },
     description:
-      "Historic beer hall energy, carved interiors, classic Romanian dishes, and a sense that the building itself is part of dinner.",
+      "Birreria storica con interni scenografici e piatti romeni classici. Turistica, sì, ma memorabile.",
     mustDo: false,
     fameLevel: 9,
     wonderLevel: 7,
     touristyLevel: 9,
     estimatedCost: { min: 14, max: 35, currency: "EUR" },
-    estimatedVisitTime: "1-2 hours",
+    estimatedVisitTime: "1-2 ore",
     tips: [
-      "Reserve if you want the full interior experience.",
-      "Best as a lively first-night meal.",
-      "Touristy, yes, but still memorable."
+      "Prenotare se volete cenare lì.",
+      "Meglio come pasto vivace di prima sera.",
+      "L'interno è parte dell'esperienza."
     ],
     nearby: ["lipscani", "stavropoleos-monastery", "carturesti-carusel", "macca-vilacrosse-passage"],
-    googleMapsUrl: directions(44.4317, 26.0989),
     website: "https://www.carucubere.ro/",
-    bestTime: "Dinner",
-    parkingInfo: "Old Town parking is annoying; walk or rideshare.",
-    routeNote: "Food stop after the central landmarks.",
+    bestTime: "Cena",
+    parkingInfo: "Centro storico: meglio taxi o camminata.",
+    routeNote: "Cena scenografica dopo il cluster centrale.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "sinaia",
     name: "Sinaia",
     city: "Sinaia",
@@ -303,82 +298,79 @@ export const locations: Location[] = [
     category: ["SCENIC", "RELAX", "CITY"],
     coordinates: { lat: 45.35, lng: 25.55 },
     description:
-      "A mountain resort town with royal architecture, forested slopes, and an easy pause between Bucharest and Brașov.",
+      "Località montana elegante tra foreste, architettura reale e pausa naturale tra Brașov e Bucarest.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 7,
     touristyLevel: 7,
     estimatedCost: { min: 0, max: 25, currency: "EUR" },
-    estimatedVisitTime: "1-3 hours",
+    estimatedVisitTime: "1-3 ore",
     tips: [
-      "Expect Prahova Valley traffic on weekends.",
-      "Pair it tightly with Peleș Castle.",
-      "Use paid lots near major attractions instead of hunting side streets."
+      "Nel weekend la Valle di Prahova può bloccarsi.",
+      "Abbinarla stretta a Peleș.",
+      "Usare parcheggi a pagamento vicino alle attrazioni."
     ],
     nearby: ["peles-castle", "cantacuzino-castle", "brasov", "poiana-brasov"],
-    googleMapsUrl: directions(45.35, 25.55),
-    bestTime: "Morning or late afternoon outside peak traffic",
-    parkingInfo: "Paid parking lots near Peleș and central Sinaia.",
-    routeNote: "Natural midpoint on the Bucharest-to-Brașov drive.",
+    bestTime: "Mattina o tardo pomeriggio",
+    parkingInfo: "Parcheggi a pagamento vicino a Peleș e in centro.",
+    routeNote: "Pausa naturale nel trasferimento verso Bucarest.",
     scenicValue: 8
-  },
-  {
+  }),
+  makeLocation({
     id: "peles-castle",
-    name: "Peleș Castle",
+    name: "Castello di Peleș",
     city: "Sinaia",
     day: 4,
     category: ["CASTLES", "MUST DO", "PHOTO SPOT", "CULTURE"],
     coordinates: { lat: 45.3601, lng: 25.5426 },
     description:
-      "The fairytale crown jewel: alpine forest, ornate royal interiors, and one of the most photogenic castle approaches in Europe.",
+      "Castello da fiaba nel bosco: esterno fortissimo, interni ricchi e una delle tappe più fotogeniche del viaggio.",
     mustDo: true,
     fameLevel: 10,
     wonderLevel: 10,
     touristyLevel: 8,
     estimatedCost: { min: 10, max: 30, currency: "EUR" },
-    estimatedVisitTime: "1.5-3 hours",
+    estimatedVisitTime: "1,5-3 ore",
     tips: [
-      "Arrive early for calmer photos and shorter queues.",
-      "Check tour hours; closures and schedules can shift.",
-      "Do not skip the exterior walk even if you skip the interior."
+      "Arrivare presto per foto e code più leggere.",
+      "Controllare orari e chiusure.",
+      "Non saltare la passeggiata esterna anche se non entrate."
     ],
     nearby: ["sinaia", "cantacuzino-castle", "brasov", "poiana-brasov"],
-    googleMapsUrl: directions(45.3601, 25.5426),
     website: "https://peles.ro/",
-    bestTime: "Opening time or late afternoon exterior",
-    parkingInfo: "Use paid castle parking below the complex, then walk uphill.",
-    routeNote: "The flagship stop between Bucharest and Brașov.",
+    bestTime: "Apertura o tardo pomeriggio per l'esterno",
+    parkingInfo: "Parcheggio a pagamento sotto il complesso, poi salita a piedi.",
+    routeNote: "Tappa regina del trasferimento Brașov-Bucarest.",
     scenicValue: 10
-  },
-  {
+  }),
+  makeLocation({
     id: "cantacuzino-castle",
-    name: "Cantacuzino Castle",
+    name: "Castello Cantacuzino",
     city: "Bușteni",
     day: 4,
     category: ["CASTLES", "VIEWPOINTS", "PHOTO SPOT", "FOOD"],
     coordinates: { lat: 45.4134, lng: 25.5372 },
     description:
-      "Terraces, mountain views, and elegant castle grounds overlooking Bușteni. It works as a scenic lunch or coffee detour.",
+      "Terrazze, vista sui Bucegi e atmosfera elegante. Funziona come deviazione pranzo/caffè se c'è tempo.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 8,
     touristyLevel: 7,
     estimatedCost: { min: 8, max: 28, currency: "EUR" },
-    estimatedVisitTime: "1-2 hours",
+    estimatedVisitTime: "1-2 ore",
     tips: [
-      "Great when the Bucegi Mountains are visible.",
-      "Use it as a lighter alternative if Peleș is too crowded.",
-      "The terrace view is the main reward."
+      "Vale di più con cielo limpido.",
+      "Alternativa più leggera se Peleș è ingestibile.",
+      "La terrazza è il premio principale."
     ],
     nearby: ["peles-castle", "sinaia", "brasov", "poiana-brasov"],
-    googleMapsUrl: directions(45.4134, 25.5372),
     website: "https://www.cantacuzinocastle.com/",
-    bestTime: "Clear midday or golden hour",
-    parkingInfo: "On-site paid parking, easier than central Bușteni.",
-    routeNote: "Scenic add-on between Sinaia and Brașov.",
+    bestTime: "Mezzogiorno limpido o golden hour",
+    parkingInfo: "Parcheggio in loco, più semplice del centro di Bușteni.",
+    routeNote: "Extra scenico nella Valle di Prahova.",
     scenicValue: 9
-  },
-  {
+  }),
+  makeLocation({
     id: "brasov",
     name: "Brașov",
     city: "Brașov",
@@ -386,26 +378,25 @@ export const locations: Location[] = [
     category: ["CITY", "SCENIC", "FOOD", "CULTURE", "MUST DO"],
     coordinates: { lat: 45.6427, lng: 25.5887 },
     description:
-      "The roadtrip's cozy mountain hub: pastel squares, forested hills, Saxon streets, and fast access to castles and villages.",
+      "Base montana del viaggio: piazze colorate, colline boscose, strade sassoni e accesso facile a castelli e villaggi.",
     mustDo: true,
     fameLevel: 9,
     wonderLevel: 9,
     touristyLevel: 7,
     estimatedCost: { min: 0, max: 35, currency: "EUR" },
-    estimatedVisitTime: "Half day to 1 day",
+    estimatedVisitTime: "Mezza giornata / 1 giorno",
     tips: [
-      "Stay central if you want to walk everywhere at night.",
-      "Use Brașov as the base for Bran, Râșnov, Fundata, and Șirnea.",
-      "The city rewards wandering more than checklisting."
+      "Dormire centrale se volete uscire a piedi la sera.",
+      "Usarla come base per Bran, Râșnov, Fundata e Șirnea.",
+      "Premia il vagare più della checklist."
     ],
     nearby: ["piata-sfatului", "tampa", "la-ceaun", "croitoria-cafea", "belvedere-brasov"],
-    googleMapsUrl: directions(45.6427, 25.5887),
-    bestTime: "Evening arrival and morning wander",
-    parkingInfo: "Central parking fills quickly; use paid lots just outside the old core.",
-    routeNote: "Main mountain base.",
+    bestTime: "Sera di arrivo e mattina lenta",
+    parkingInfo: "Parcheggi centrali pieni: meglio aree a pagamento appena fuori dal nucleo storico.",
+    routeNote: "Base principale in Transilvania.",
     scenicValue: 9
-  },
-  {
+  }),
+  makeLocation({
     id: "piata-sfatului",
     name: "Piața Sfatului",
     city: "Brașov",
@@ -413,26 +404,25 @@ export const locations: Location[] = [
     category: ["CITY", "PHOTO SPOT", "FOOD", "MUST DO"],
     coordinates: { lat: 45.6426, lng: 25.5897 },
     description:
-      "Brașov's postcard square, framed by pastel facades and the Black Church. It is the easiest place to feel the city immediately.",
+      "La piazza cartolina di Brașov, tra facciate colorate, Chiesa Nera e la scritta sulla collina.",
     mustDo: true,
     fameLevel: 9,
     wonderLevel: 8,
     touristyLevel: 8,
     estimatedCost: { min: 0, max: 20, currency: "EUR" },
-    estimatedVisitTime: "45 min-2 hours",
+    estimatedVisitTime: "45 min-2 ore",
     tips: [
-      "Go early for photos before terrace crowds.",
-      "Use it as the walking anchor for the old town.",
-      "Look up: the hillside Brașov sign frames the square."
+      "Andare presto per foto senza troppa gente.",
+      "Usarla come ancora della passeggiata in centro.",
+      "Guardare verso Tâmpa: inquadra tutta la scena."
     ],
     nearby: ["tampa", "la-ceaun", "croitoria-cafea", "belvedere-brasov"],
-    googleMapsUrl: directions(45.6426, 25.5897),
-    bestTime: "Morning or blue hour",
-    parkingInfo: "Use paid lots outside the pedestrian core.",
-    routeNote: "Start/end point for Brașov wandering.",
+    bestTime: "Mattina o blue hour",
+    parkingInfo: "Parcheggiare fuori dalla zona pedonale e camminare.",
+    routeNote: "Punto di partenza/fine per Brașov.",
     scenicValue: 8
-  },
-  {
+  }),
+  makeLocation({
     id: "tampa",
     name: "Tâmpa",
     city: "Brașov",
@@ -440,26 +430,25 @@ export const locations: Location[] = [
     category: ["VIEWPOINTS", "PHOTO SPOT", "SCENIC", "MUST DO"],
     coordinates: { lat: 45.6355, lng: 25.5914 },
     description:
-      "The big green wall above Brașov. Whether by cable car or hike, the viewpoint makes the whole medieval city click into place.",
+      "La montagna sopra Brașov: a piedi o in cabinovia, il punto panoramico fa capire la città in un colpo.",
     mustDo: true,
     fameLevel: 9,
     wonderLevel: 10,
     touristyLevel: 7,
     estimatedCost: { min: 0, max: 8, currency: "EUR" },
-    estimatedVisitTime: "1.5-3 hours",
+    estimatedVisitTime: "1,5-3 ore",
     tips: [
-      "Check cable car operations before counting on it.",
-      "Bring water if hiking; it is short but real.",
-      "Sunset is beautiful, but descend before it feels too dark."
+      "Controllare se la cabinovia è attiva.",
+      "Portare acqua se salite a piedi.",
+      "Tramonto bellissimo, ma scendere prima del buio vero."
     ],
     nearby: ["piata-sfatului", "belvedere-brasov", "la-ceaun", "croitoria-cafea"],
-    googleMapsUrl: directions(45.6355, 25.5914),
-    bestTime: "Clear morning or late afternoon",
-    parkingInfo: "Walk from central Brașov; parking by trailheads is limited.",
-    routeNote: "Best viewpoint before driving to villages/castles.",
+    bestTime: "Mattina limpida o tardo pomeriggio",
+    parkingInfo: "Meglio partire a piedi dal centro.",
+    routeNote: "Il belvedere più forte di Brașov.",
     scenicValue: 10
-  },
-  {
+  }),
+  makeLocation({
     id: "belvedere-brasov",
     name: "Belvedere Brașov",
     city: "Brașov",
@@ -467,7 +456,7 @@ export const locations: Location[] = [
     category: ["VIEWPOINTS", "PHOTO SPOT", "SCENIC", "HIDDEN GEM"],
     coordinates: { lat: 45.6556, lng: 25.5862 },
     description:
-      "A quick roadside panorama above Brașov, ideal when you want the view without a full hike.",
+      "Panorama rapido su Brașov senza fare un'escursione completa.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 8,
@@ -475,18 +464,17 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "15-35 min",
     tips: [
-      "Best as a sunset micro-detour.",
-      "Wind can be sharp even in mild weather.",
-      "Do not block the road when stopping for photos."
+      "Ottimo micro-detour al tramonto.",
+      "Può tirare vento anche con clima mite.",
+      "Non bloccare la strada per fare foto."
     ],
     nearby: ["piata-sfatului", "tampa", "croitoria-cafea", "la-ceaun"],
-    googleMapsUrl: directions(45.6556, 25.5862),
-    bestTime: "Sunset",
-    parkingInfo: "Small pull-off style parking; keep the stop short.",
-    routeNote: "Fast viewpoint if the day still has energy.",
+    bestTime: "Tramonto",
+    parkingInfo: "Piccoli slarghi: stop breve e rispettoso.",
+    routeNote: "Vista rapida se resta energia.",
     scenicValue: 9
-  },
-  {
+  }),
+  makeLocation({
     id: "la-ceaun",
     name: "La Ceaun",
     city: "Brașov",
@@ -494,27 +482,26 @@ export const locations: Location[] = [
     category: ["FOOD", "CULTURE"],
     coordinates: { lat: 45.6423, lng: 25.5892 },
     description:
-      "A reliable central Brașov food stop for Romanian comfort dishes when the route has burned through snack reserves.",
+      "Comfort food romeno in centro, molto comodo dopo Tâmpa o una passeggiata lunga.",
     mustDo: false,
     fameLevel: 7,
     wonderLevel: 6,
     touristyLevel: 7,
     estimatedCost: { min: 10, max: 25, currency: "EUR" },
-    estimatedVisitTime: "1-1.5 hours",
+    estimatedVisitTime: "1-1,5 ore",
     tips: [
-      "Reserve or go slightly off-peak.",
-      "Good after Tâmpa or before an evening old-town walk.",
-      "Share plates if you want to sample more."
+      "Prenotare o andare fuori picco.",
+      "Buono per condividere piatti.",
+      "Sta vicino alla maggior parte delle tappe del centro."
     ],
     nearby: ["piata-sfatului", "tampa", "croitoria-cafea", "belvedere-brasov"],
-    googleMapsUrl: directions(45.6423, 25.5892),
     website: "https://laceaun.com/",
-    bestTime: "Lunch or early dinner",
-    parkingInfo: "Central pedestrian area; park outside and walk.",
-    routeNote: "Comfort-food checkpoint in Brașov.",
+    bestTime: "Pranzo o cena presto",
+    parkingInfo: "Zona centrale: parcheggio fuori e camminata.",
+    routeNote: "Checkpoint comfort food a Brașov.",
     scenicValue: 4
-  },
-  {
+  }),
+  makeLocation({
     id: "croitoria-cafea",
     name: "Croitoria de Cafea",
     city: "Brașov",
@@ -522,7 +509,7 @@ export const locations: Location[] = [
     category: ["COFFEE", "HIDDEN GEM", "FOOD"],
     coordinates: { lat: 45.6479, lng: 25.5966 },
     description:
-      "A specialty coffee hideout with local texture, good for a slow morning before the castle loop.",
+      "Specialty coffee con atmosfera locale, buono per una mattina lenta prima dei castelli.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 6,
@@ -530,100 +517,96 @@ export const locations: Location[] = [
     estimatedCost: { min: 3, max: 12, currency: "EUR" },
     estimatedVisitTime: "25-50 min",
     tips: [
-      "Best before leaving Brașov for Bran/Râșnov.",
-      "Small, calm, and more local-feeling than square terraces.",
-      "Pair with a short old-town walk."
+      "Perfetto prima di partire per Bran/Râșnov.",
+      "Più locale delle terrazze in piazza.",
+      "Da abbinare a una passeggiata in centro."
     ],
     nearby: ["piata-sfatului", "tampa", "la-ceaun", "belvedere-brasov"],
-    googleMapsUrl: directions(45.6479, 25.5966),
-    bestTime: "Morning",
-    parkingInfo: "Street parking nearby varies; walk if staying central.",
-    routeNote: "Coffee before the castle loop.",
+    bestTime: "Mattina",
+    parkingInfo: "Meglio a piedi se dormite centrali.",
+    routeNote: "Caffè prima del loop castelli.",
     scenicValue: 4
-  },
-  {
+  }),
+  makeLocation({
     id: "rasnov-fortress",
-    name: "Râșnov Fortress",
+    name: "Fortezza di Râșnov",
     city: "Râșnov",
     day: 3,
     category: ["CASTLES", "VIEWPOINTS", "PHOTO SPOT", "SCENIC"],
     coordinates: { lat: 45.5906, lng: 25.4687 },
     description:
-      "A hilltop fortress above the valley. Even when restoration limits access, the setting and views still make it a smart route stop.",
+      "Fortezza su collina con vista sulla valle. Anche se l'accesso cambia per restauri, il contesto vale lo stop.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 8,
     touristyLevel: 6,
     estimatedCost: { min: 0, max: 8, currency: "EUR" },
-    estimatedVisitTime: "45 min-1.5 hours",
+    estimatedVisitTime: "45 min-1,5 ore",
     tips: [
-      "Check current access before planning around an interior visit.",
-      "Works well between Brașov and Bran.",
-      "The viewpoint value is high even if time is short."
+      "Verificare accessi prima di pianificare l'interno.",
+      "Sta bene tra Brașov e Bran.",
+      "Il valore panoramico resta alto anche se fate una visita breve."
     ],
     nearby: ["bran-castle", "brasov", "belvedere-brasov", "bran-parking"],
-    googleMapsUrl: directions(45.5906, 25.4687),
-    bestTime: "Clear afternoon",
-    parkingInfo: "Use signed parking below; access can involve walking or shuttle depending on operations.",
-    routeNote: "Natural stop before Bran Castle.",
+    bestTime: "Pomeriggio limpido",
+    parkingInfo: "Parcheggio indicato sotto; possibile camminata o navetta secondo operatività.",
+    routeNote: "Stop naturale prima o dopo Bran.",
     scenicValue: 8
-  },
-  {
+  }),
+  makeLocation({
     id: "bran-castle",
-    name: "Bran Castle",
+    name: "Castello di Bran",
     city: "Bran",
     day: 3,
     category: ["CASTLES", "MUST DO", "PHOTO SPOT", "CULTURE"],
     coordinates: { lat: 45.5152, lng: 25.3672 },
     description:
-      "Romania's most famous castle stop: dramatic exterior, tight interior paths, Dracula mythology, and a high-energy village scene below.",
+      "Il castello più famoso della Romania: esterno drammatico, interni stretti, mito di Dracula e villaggio pieno di energia.",
     mustDo: true,
     fameLevel: 10,
     wonderLevel: 9,
     touristyLevel: 10,
     estimatedCost: { min: 14, max: 28, currency: "EUR" },
-    estimatedVisitTime: "1.5-3 hours",
+    estimatedVisitTime: "1,5-3 ore",
     tips: [
-      "Buy tickets ahead in peak season.",
-      "Arrive early or late to soften the crowd hit.",
-      "The best exterior photos are often from just outside the main flow."
+      "Comprare i biglietti prima nei periodi pieni.",
+      "Arrivare presto o tardi per alleggerire la folla.",
+      "Le foto esterne migliori spesso sono fuori dal flusso principale."
     ],
     nearby: ["bran-parking", "fundata", "sirnea", "rasnov-fortress"],
-    googleMapsUrl: directions(45.5152, 25.3672),
     website: "https://bran-castle.com/",
-    bestTime: "Opening time, or late afternoon for exterior light",
-    parkingInfo: "Use paid lots in Bran village; expect congestion around the castle.",
-    routeNote: "The famous anchor of the Brașov castle loop.",
+    bestTime: "Apertura o tardo pomeriggio",
+    parkingInfo: "Usare parcheggi a pagamento nel villaggio; aspettarsi traffico.",
+    routeNote: "Ancora famosa del loop castelli.",
     scenicValue: 9
-  },
-  {
+  }),
+  makeLocation({
     id: "bran-parking",
-    name: "Bran Castle Parking",
+    name: "Parcheggio Castello di Bran",
     city: "Bran",
     day: 3,
     category: ["PARKING"],
     coordinates: { lat: 45.5166, lng: 25.3685 },
     description:
-      "Practical paid parking near the castle approach. Save this instead of improvising in peak traffic.",
+      "Punto pratico per lasciare l'auto vicino al castello invece di improvvisare nel traffico.",
     mustDo: false,
     fameLevel: 4,
     wonderLevel: 2,
     touristyLevel: 8,
     estimatedCost: { min: 2, max: 8, currency: "EUR" },
-    estimatedVisitTime: "As needed",
+    estimatedVisitTime: "Quanto serve",
     tips: [
-      "Have card and cash as backup.",
-      "Arrive early for easier access.",
-      "Walk the final stretch rather than chasing a perfect spot."
+      "Avere carta e contanti come backup.",
+      "Arrivare presto per accesso più facile.",
+      "Meglio camminare l'ultimo tratto che inseguire il posto perfetto."
     ],
     nearby: ["bran-castle", "fundata", "sirnea", "rasnov-fortress"],
-    googleMapsUrl: directions(45.5166, 25.3685),
-    bestTime: "Before castle opening",
-    parkingInfo: "This is the parking stop.",
-    routeNote: "Practical stop for Bran.",
+    bestTime: "Prima dell'apertura del castello",
+    parkingInfo: "Questo è lo stop parcheggio.",
+    routeNote: "Stop pratico per Bran.",
     scenicValue: 2
-  },
-  {
+  }),
+  makeLocation({
     id: "fundata",
     name: "Fundata",
     city: "Fundata",
@@ -631,26 +614,25 @@ export const locations: Location[] = [
     category: ["SCENIC", "VIEWPOINTS", "HIDDEN GEM", "PHOTO SPOT", "MUST DO"],
     coordinates: { lat: 45.453, lng: 25.3006 },
     description:
-      "Romania in wide-screen mode: rolling highland meadows, mountain ridges, quiet guesthouses, and roads that beg for slow driving.",
+      "Romania in formato widescreen: prati alti, crinali, pensioni tranquille e strade da guidare piano.",
     mustDo: true,
     fameLevel: 7,
     wonderLevel: 10,
     touristyLevel: 4,
     estimatedCost: { min: 0, max: 20, currency: "EUR" },
-    estimatedVisitTime: "1.5-4 hours",
+    estimatedVisitTime: "1,5-4 ore",
     tips: [
-      "Save daylight for this drive; the scenery is the activity.",
-      "Stop only where it is safe and respectful.",
-      "Bring layers; mountain weather changes quickly."
+      "Tenere luce per questa zona: il paesaggio è l'attività.",
+      "Fermarsi solo dove è sicuro e rispettoso.",
+      "Portare uno strato: il meteo cambia in fretta."
     ],
     nearby: ["sirnea", "bran-castle", "moieciu-scenic-road", "bran-parking"],
-    googleMapsUrl: directions(45.453, 25.3006),
-    bestTime: "Golden hour or clear morning",
-    parkingInfo: "Roadside pull-offs are informal; never block village lanes.",
-    routeNote: "Scenic crown of the Bran highlands.",
+    bestTime: "Golden hour o mattina limpida",
+    parkingInfo: "Slarghi informali: non bloccare strade o accessi privati.",
+    routeNote: "Il tratto scenico più forte sopra Bran.",
     scenicValue: 10
-  },
-  {
+  }),
+  makeLocation({
     id: "sirnea",
     name: "Șirnea",
     city: "Șirnea",
@@ -658,34 +640,33 @@ export const locations: Location[] = [
     category: ["SCENIC", "HIDDEN GEM", "VIEWPOINTS", "PHOTO SPOT", "MUST DO"],
     coordinates: { lat: 45.4818, lng: 25.258 },
     description:
-      "A peaceful mountain village with big-sky views and a slower rhythm. It feels less like a stop and more like a deep exhale.",
+      "Villaggio di montagna tranquillo, con viste ampie e ritmo lento. Più atmosfera che checklist.",
     mustDo: true,
     fameLevel: 6,
     wonderLevel: 10,
     touristyLevel: 3,
     estimatedCost: { min: 0, max: 18, currency: "EUR" },
-    estimatedVisitTime: "1-3 hours",
+    estimatedVisitTime: "1-3 ore",
     tips: [
-      "Best enjoyed without rushing.",
-      "Respect private land and village life.",
-      "Cloud breaks can create spectacular photo windows."
+      "Godersela senza correre.",
+      "Rispettare terreni privati e vita del villaggio.",
+      "Le aperture tra le nuvole possono fare foto spettacolari."
     ],
     nearby: ["fundata", "moieciu-scenic-road", "bran-castle", "bran-parking"],
-    googleMapsUrl: directions(45.4818, 25.258),
-    bestTime: "Morning mist or sunset",
-    parkingInfo: "Tiny village lanes; use obvious pull-offs and keep access open.",
-    routeNote: "Quiet scenic counterpoint to Bran.",
+    bestTime: "Nebbia del mattino o tramonto",
+    parkingInfo: "Stradine piccole: usare slarghi evidenti e lasciare passaggio.",
+    routeNote: "Contrappeso quieto alla folla di Bran.",
     scenicValue: 10
-  },
-  {
+  }),
+  makeLocation({
     id: "moieciu-scenic-road",
-    name: "Moieciu Scenic Road",
+    name: "Strada scenica di Moieciu",
     city: "Moieciu",
     day: 3,
     category: ["SCENIC", "PHOTO SPOT", "HIDDEN GEM"],
     coordinates: { lat: 45.4925, lng: 25.324 },
     description:
-      "A curving mountain-road connector through villages, meadows, and big Bucegi/Piatra Craiului views.",
+      "Connettore tra villaggi e prati con viste su Bucegi/Piatra Craiului: la strada è parte del viaggio.",
     mustDo: false,
     fameLevel: 5,
     wonderLevel: 9,
@@ -693,18 +674,17 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "30-90 min",
     tips: [
-      "Drive slowly and let the route be the point.",
-      "Avoid stopping on blind curves.",
-      "Use it as a scenic reset after Bran crowds."
+      "Guidare piano e lasciare che il percorso faccia il suo.",
+      "Non fermarsi in curva o su punti ciechi.",
+      "Ottima decompressione dopo Bran."
     ],
     nearby: ["fundata", "sirnea", "bran-castle", "bran-parking"],
-    googleMapsUrl: directions(45.4925, 25.324),
-    bestTime: "Clear afternoon or golden hour",
-    parkingInfo: "Only use safe pull-offs; village roads are narrow.",
-    routeNote: "Route-aware scenic detour between Bran and Fundata.",
+    bestTime: "Pomeriggio limpido o golden hour",
+    parkingInfo: "Solo slarghi sicuri; strade di villaggio strette.",
+    routeNote: "Deviazione scenica tra Bran e Fundata.",
     scenicValue: 9
-  },
-  {
+  }),
+  makeLocation({
     id: "poiana-brasov",
     name: "Poiana Brașov",
     city: "Brașov",
@@ -712,81 +692,78 @@ export const locations: Location[] = [
     category: ["RELAX", "SCENIC", "FOOD"],
     coordinates: { lat: 45.5954, lng: 25.5522 },
     description:
-      "A mountain resort pocket above Brașov with forest roads, terraces, and a more relaxed alpine feel.",
+      "Pocket alpino sopra Brașov con boschi, terrazze e aria più fresca.",
     mustDo: false,
     fameLevel: 7,
     wonderLevel: 7,
     touristyLevel: 6,
     estimatedCost: { min: 0, max: 30, currency: "EUR" },
-    estimatedVisitTime: "1-2.5 hours",
+    estimatedVisitTime: "1-2,5 ore",
     tips: [
-      "Good if you want forest air without leaving the Brașov orbit.",
-      "Restaurant options are easier here than on rural scenic roads.",
-      "In winter, traffic and ski crowds change the rhythm."
+      "Buono se volete aria di montagna senza allontanarvi.",
+      "Ristoranti più facili qui che sulle strade rurali.",
+      "In inverno traffico e sci cambiano ritmo."
     ],
     nearby: ["brasov", "belvedere-brasov", "tampa", "rasnov-fortress"],
-    googleMapsUrl: directions(45.5954, 25.5522),
-    bestTime: "Lunch detour or late afternoon",
-    parkingInfo: "Resort lots are available but busier during ski season.",
-    routeNote: "Optional alpine detour from Brașov.",
+    bestTime: "Pranzo o tardo pomeriggio",
+    parkingInfo: "Parcheggi del resort disponibili, più pieni in stagione sci.",
+    routeNote: "Extra alpino vicino a Brașov.",
     scenicValue: 7
-  },
-  {
+  }),
+  makeLocation({
     id: "otopeni-airport",
-    name: "Henri Coandă Airport",
+    name: "Aeroporto Henri Coandă",
     city: "Otopeni",
     day: 1,
     category: ["PARKING", "CITY"],
     coordinates: { lat: 44.5711, lng: 26.085 },
     description:
-      "The trip gateway: land, pick up the car, and aim straight for the mountains instead of entering Bucharest traffic.",
+      "Gateway del viaggio: atterraggio, ritiro auto e partenza verso le montagne senza entrare a Bucarest.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 2,
     touristyLevel: 7,
     estimatedCost: { min: 0, max: 20, currency: "EUR" },
-    estimatedVisitTime: "45-90 min for airport flow and car pickup/return",
+    estimatedVisitTime: "45-90 min per aeroporto e auto",
     tips: [
-      "Keep license, card, and booking details easy to reach.",
-      "Photograph the rental car before leaving the lot.",
-      "On 8 June, leave Bucharest around 17:00-17:15 for the 20:25 flight."
+      "Tenere patente, carta e prenotazioni a portata.",
+      "Fotografare l'auto prima di uscire dal parcheggio.",
+      "L'8 giugno partire da Bucarest verso 17:00-17:15 per il volo 20:25."
     ],
     nearby: ["therme-bucuresti", "bucharest", "herastrau", "piata-unirii"],
-    googleMapsUrl: directions(44.5711, 26.085),
     website: "https://www.bucharestairports.ro/en",
-    bestTime: "Arrival on 2 June and return on 8 June",
-    parkingInfo: "Rental car pickup and return are airport-based; check the exact company desk.",
-    routeNote: "Trip start/end point from the PPTX itinerary.",
+    bestTime: "Arrivo 2 giugno e rientro 8 giugno",
+    parkingInfo: "Ritiro e riconsegna auto in aeroporto; verificare banco compagnia.",
+    routeNote: "Punto inizio/fine dal programma.",
     scenicValue: 1
-  },
-  {
+  }),
+  makeLocation({
     id: "ploiesti-route-stop",
-    name: "Ploiești Route Checkpoint",
+    name: "Checkpoint Ploiești",
     city: "Ploiești",
     day: 1,
     category: ["PARKING", "FOOD"],
     coordinates: { lat: 44.9367, lng: 26.0129 },
     description:
-      "A practical waypoint on the Otopeni-to-Brașov drive. Not a destination, but useful for fuel, snacks, and route awareness.",
+      "Waypoint pratico verso Brașov: carburante, snack o pausa se serve. Non è una tappa turistica.",
     mustDo: false,
     fameLevel: 4,
     wonderLevel: 2,
     touristyLevel: 2,
     estimatedCost: { min: 0, max: 15, currency: "EUR" },
-    estimatedVisitTime: "10-25 min if needed",
+    estimatedVisitTime: "10-25 min se serve",
     tips: [
-      "Use it only if the group needs fuel, coffee, or a reset.",
-      "After Ploiești, the road starts feeling more like the mountain transfer.",
-      "Do not spend real sightseeing energy here on arrival day."
+      "Usarlo solo per benzina, caffè o reset.",
+      "Dopo Ploiești la strada comincia a sembrare più montana.",
+      "Non spenderci energia turistica nel giorno di arrivo."
     ],
     nearby: ["sinaia", "predeal", "otopeni-airport", "peles-castle"],
-    googleMapsUrl: directions(44.9367, 26.0129),
-    bestTime: "Arrival transfer only if needed",
-    parkingInfo: "Use gas station parking rather than hunting central spots.",
-    routeNote: "Practical checkpoint from the PPTX route: Otopeni → Ploiești → Sinaia → Predeal → Brașov.",
+    bestTime: "Solo trasferimento di arrivo",
+    parkingInfo: "Meglio parcheggi di stazioni di servizio.",
+    routeNote: "Checkpoint pratico Otopeni → Ploiești → Sinaia → Predeal → Brașov.",
     scenicValue: 2
-  },
-  {
+  }),
+  makeLocation({
     id: "predeal",
     name: "Predeal",
     city: "Predeal",
@@ -794,7 +771,7 @@ export const locations: Location[] = [
     category: ["SCENIC", "COFFEE", "PARKING"],
     coordinates: { lat: 45.5053, lng: 25.5781 },
     description:
-      "A mountain-town checkpoint before Brașov. Good for a short stretch, coffee, and the first proper Transylvania feeling.",
+      "Pausa montana prima di Brașov: stretch, caffè e primo assaggio di Transilvania.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 5,
@@ -802,18 +779,17 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 12, currency: "EUR" },
     estimatedVisitTime: "15-45 min",
     tips: [
-      "Use it as a quick road break, not a main stop.",
-      "Weather can change quickly over the pass.",
-      "If arrival day is running late, continue straight to Brașov."
+      "Usarlo come break, non come destinazione.",
+      "Il meteo sul passo cambia in fretta.",
+      "Se siete in ritardo, tirare dritto verso Brașov."
     ],
     nearby: ["brasov", "sinaia", "peles-castle", "poiana-brasov"],
-    googleMapsUrl: directions(45.5053, 25.5781),
-    bestTime: "Arrival day road break",
-    parkingInfo: "Use obvious cafe or roadside parking only for short stops.",
-    routeNote: "Last mountain checkpoint before Brașov.",
+    bestTime: "Pausa nel giorno di arrivo",
+    parkingInfo: "Usare parcheggi di bar o aree evidenti per stop brevi.",
+    routeNote: "Ultimo checkpoint montano prima di Brașov.",
     scenicValue: 6
-  },
-  {
+  }),
+  makeLocation({
     id: "strada-sforii",
     name: "Strada Sforii",
     city: "Brașov",
@@ -821,7 +797,7 @@ export const locations: Location[] = [
     category: ["PHOTO SPOT", "HIDDEN GEM", "CITY"],
     coordinates: { lat: 45.6419, lng: 25.5882 },
     description:
-      "One of Brașov's narrowest and most playful old-town lanes. It is quick, photogenic, and perfect for a light arrival walk.",
+      "Una delle vie più strette e giocose di Brașov: veloce, fotogenica, perfetta per un arrivo leggero.",
     mustDo: false,
     fameLevel: 7,
     wonderLevel: 6,
@@ -829,26 +805,25 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "10-20 min",
     tips: [
-      "Pair it with Piața Sfatului and the Black Church exterior.",
-      "It is more fun as a tiny discovery than as a destination.",
-      "Early morning or late evening is calmer."
+      "Abbinarla a Piața Sfatului e Chiesa Nera.",
+      "È più bella come micro-scoperta che come destinazione.",
+      "Mattina presto o sera sono più calme."
     ],
     nearby: ["piata-sfatului", "black-church", "catherine-gate", "tampa"],
-    googleMapsUrl: directions(45.6419, 25.5882),
-    bestTime: "Arrival evening or slow morning",
-    parkingInfo: "Pedestrian old town; park outside the center and walk.",
-    routeNote: "PPTX arrival walk stop.",
+    bestTime: "Sera di arrivo o mattina lenta",
+    parkingInfo: "Centro pedonale: parcheggiare fuori e camminare.",
+    routeNote: "Micro-tappa della passeggiata a Brașov.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "black-church",
-    name: "Black Church",
+    name: "Chiesa Nera",
     city: "Brașov",
     day: 1,
     category: ["CULTURE", "PHOTO SPOT", "CITY", "MUST DO"],
     coordinates: { lat: 45.6408, lng: 25.5887 },
     description:
-      "Brașov's Gothic anchor beside the main square. Even from outside, it gives the old town its scale and gravity.",
+      "Ancora gotica di Brașov accanto alla piazza principale. Anche da fuori dà scala e gravità al centro storico.",
     mustDo: true,
     fameLevel: 9,
     wonderLevel: 8,
@@ -856,26 +831,25 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 6, currency: "EUR" },
     estimatedVisitTime: "20-60 min",
     tips: [
-      "The PPTX suggests seeing it from outside on arrival day.",
-      "If open and the group has energy, the interior is a compact add-on.",
-      "Best paired with Piața Sfatului and Strada Sforii."
+      "Da vedere almeno dall'esterno nel giro centrale.",
+      "Se aperta e avete energia, l'interno è un add-on compatto.",
+      "Perfetta con Piața Sfatului e Strada Sforii."
     ],
     nearby: ["piata-sfatului", "strada-sforii", "catherine-gate", "tampa"],
-    googleMapsUrl: directions(45.6408, 25.5887),
-    bestTime: "Morning or arrival evening exterior",
-    parkingInfo: "No need to drive into the core; old town is walkable.",
-    routeNote: "Arrival and Brașov slow-day landmark from the PPTX.",
+    bestTime: "Mattina o sera di arrivo",
+    parkingInfo: "Niente auto nel nucleo: il centro si gira a piedi.",
+    routeNote: "Landmark principale della Brașov lenta.",
     scenicValue: 7
-  },
-  {
+  }),
+  makeLocation({
     id: "catherine-gate",
-    name: "Catherine's Gate",
+    name: "Porta di Caterina",
     city: "Brașov",
     day: 2,
     category: ["CULTURE", "PHOTO SPOT", "CITY"],
     coordinates: { lat: 45.6403, lng: 25.5854 },
     description:
-      "A compact medieval gate and easy old-town detail stop on the Brașov slow day.",
+      "Porta medievale compatta e scenografica, buona come dettaglio nel loop del centro.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 6,
@@ -883,26 +857,25 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "10-25 min",
     tips: [
-      "Use it as part of a walking loop with the old walls.",
-      "Good low-effort photo stop.",
-      "Do not over-plan it; let it be a quick texture stop."
+      "Unirla alle mura vecchie.",
+      "Buon punto foto a bassa fatica.",
+      "Non sovrapianificarla: lasciarla essere una scoperta."
     ],
     nearby: ["brasov-walls", "black-church", "strada-sforii", "piata-sfatului"],
-    googleMapsUrl: directions(45.6403, 25.5854),
-    bestTime: "Morning walking loop",
-    parkingInfo: "Walk from the old center.",
-    routeNote: "Brașov slow-day walking stop from the PPTX.",
+    bestTime: "Mattina nel loop a piedi",
+    parkingInfo: "A piedi dal centro.",
+    routeNote: "Dettaglio medievale nella giornata Brașov.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "brasov-walls",
-    name: "Brașov Old Walls",
+    name: "Mura vecchie di Brașov",
     city: "Brașov",
     day: 2,
     category: ["CULTURE", "VIEWPOINTS", "PHOTO SPOT"],
     coordinates: { lat: 45.6414, lng: 25.5853 },
     description:
-      "Old fortification fragments and hillside edges that make Brașov feel layered, not just postcard-pretty.",
+      "Resti di fortificazioni e salite leggere che rendono Brașov più stratificata della sola piazza cartolina.",
     mustDo: false,
     fameLevel: 6,
     wonderLevel: 7,
@@ -910,26 +883,25 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "25-60 min",
     tips: [
-      "Fold this into the Catherine's Gate and old-town loop.",
-      "Great if the group wants photos without a full Tâmpa hike yet.",
-      "Wear comfortable shoes; small climbs add up."
+      "Da piegare nel giro con Porta di Caterina.",
+      "Buona alternativa se non fate Tâmpa subito.",
+      "Scarpe comode: le salite piccole si sentono."
     ],
     nearby: ["catherine-gate", "black-church", "strada-sforii", "tampa"],
-    googleMapsUrl: directions(45.6414, 25.5853),
-    bestTime: "Late morning or golden hour",
-    parkingInfo: "Walk from central Brașov.",
-    routeNote: "Brașov slow-day walls/mura stop from the PPTX.",
+    bestTime: "Tarda mattina o golden hour",
+    parkingInfo: "A piedi dal centro di Brașov.",
+    routeNote: "Mura e viste nella giornata lenta.",
     scenicValue: 7
-  },
-  {
+  }),
+  makeLocation({
     id: "piata-unirii",
     name: "Piața Unirii",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 5,
     category: ["CITY", "PHOTO SPOT", "CULTURE"],
     coordinates: { lat: 44.4276, lng: 26.1039 },
     description:
-      "A huge central square and boulevard node that frames Bucharest's monumental side between Parliament and the old center.",
+      "Grande nodo urbano tra Parlamento e centro storico. Utile come connessione più che come lunga sosta.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 5,
@@ -937,54 +909,52 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "15-40 min",
     tips: [
-      "Use it as a connector, not a long stop.",
-      "Works naturally after Parliament.",
-      "Traffic is intense, so crossing and photos need patience."
+      "Usarla come passaggio, non come destinazione.",
+      "Sta naturalmente dopo il Parlamento.",
+      "Attraversamenti e foto richiedono attenzione al traffico."
     ],
     nearby: ["palace-parliament", "lipscani", "stavropoleos-monastery", "carturesti-carusel"],
-    googleMapsUrl: directions(44.4276, 26.1039),
-    bestTime: "After Parliament, before old town",
-    parkingInfo: "Do not use a car for this central loop if avoidable.",
-    routeNote: "Bucharest monumental-day connector from the PPTX.",
+    bestTime: "Dopo Parlamento, prima del centro storico",
+    parkingInfo: "Auto sconsigliata per questo loop centrale.",
+    routeNote: "Connettore della giornata monumentale.",
     scenicValue: 4
-  },
-  {
+  }),
+  makeLocation({
     id: "cec-palace",
     name: "CEC Palace",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 5,
     category: ["CULTURE", "PHOTO SPOT", "CITY", "MUST DO"],
     coordinates: { lat: 44.4325, lng: 26.0974 },
     description:
-      "A Belle Epoque showpiece on Calea Victoriei: glass dome, monumental facade, and one of the quickest ways to understand Bucharest's grand old-money layer.",
+      "Facciata Belle Epoque e cupola in vetro: uno dei colpi d'occhio più forti su Calea Victoriei.",
     mustDo: true,
     fameLevel: 8,
     wonderLevel: 8,
     touristyLevel: 5,
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
-    estimatedVisitTime: "15-35 min outside",
+    estimatedVisitTime: "15-35 min esterno",
     tips: [
-      "Treat it as an exterior/photo stop; public access inside is limited.",
-      "It pairs perfectly with Stavropoleos and the National History Museum facade.",
-      "Best seen while walking Calea Victoriei into Old Town."
+      "Pensarlo come stop esterno/foto.",
+      "Perfetto con Stavropoleos e Museo di Storia.",
+      "Meglio a piedi entrando verso Old Town."
     ],
     nearby: ["macca-vilacrosse-passage", "stavropoleos-monastery", "lipscani", "caru-cu-bere"],
-    googleMapsUrl: directions(44.4325, 26.0974),
     website: "https://www.bucharest.ro/locations/historical-sites-cec-palace-653",
-    bestTime: "Late afternoon light on Calea Victoriei",
-    parkingInfo: "Central walking stop; avoid trying to park directly here.",
-    routeNote: "High-impact architecture stop between Parliament and Old Town.",
+    bestTime: "Tardo pomeriggio su Calea Victoriei",
+    parkingInfo: "Stop centrale a piedi: non cercare parcheggio diretto.",
+    routeNote: "Architettura ad alto impatto tra Parlamento e Old Town.",
     scenicValue: 7
-  },
-  {
+  }),
+  makeLocation({
     id: "macca-vilacrosse-passage",
-    name: "Macca-Vilacrosse Passage",
-    city: "Bucharest",
+    name: "Passaggio Macca-Vilacrosse",
+    city: "Bucarest",
     day: 5,
     category: ["HIDDEN GEM", "PHOTO SPOT", "CITY", "MUST DO"],
     coordinates: { lat: 44.4333, lng: 26.0985 },
     description:
-      "A yellow-glass covered arcade linking Calea Victoriei and Lipscani. It is tiny, theatrical, rain-proof, and exactly the kind of city texture a roadtrip app should surface.",
+      "Galleria coperta con vetro giallo tra Calea Victoriei e Lipscani: piccola, teatrale e perfetta anche se piove.",
     mustDo: true,
     fameLevel: 7,
     wonderLevel: 8,
@@ -992,27 +962,26 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 14, currency: "EUR" },
     estimatedVisitTime: "15-40 min",
     tips: [
-      "Use it as a short atmospheric detour, not a long stop.",
-      "Good in rain because the arcade is covered.",
-      "Look up: the glass roof is the whole point."
+      "Deviazione breve, non lunga visita.",
+      "In caso di pioggia è comodissima.",
+      "Guardare in alto: il tetto è il punto."
     ],
     nearby: ["cec-palace", "stavropoleos-monastery", "carturesti-carusel", "lipscani"],
-    googleMapsUrl: directions(44.4333, 26.0985),
     website: "https://www.bucharest.ro/locations/historical-sites-macca-vilacrosse-passage-1401",
-    bestTime: "Late afternoon, rainy break, or pre-dinner wander",
-    parkingInfo: "Pedestrian central area; walk from Calea Victoriei or Old Town.",
-    routeNote: "Route-aware shortcut between Calea Victoriei and Lipscani.",
+    bestTime: "Tardo pomeriggio, pioggia o pre-cena",
+    parkingInfo: "Area centrale pedonale: arrivare da Calea Victoriei o Old Town.",
+    routeNote: "Scorciatoia scenica tra Calea Victoriei e Lipscani.",
     scenicValue: 7
-  },
-  {
+  }),
+  makeLocation({
     id: "stavropoleos-monastery",
-    name: "Stavropoleos Monastery",
-    city: "Bucharest",
+    name: "Monastero Stavropoleos",
+    city: "Bucarest",
     day: 5,
     category: ["CULTURE", "HIDDEN GEM", "PHOTO SPOT", "MUST DO"],
     coordinates: { lat: 44.4316, lng: 26.0982 },
     description:
-      "A small, intricate monastery from 1724 tucked inside the loudest part of the old center. Courtyard, stone details, and sudden silence: huge payoff for almost no walking effort.",
+      "Monastero piccolo e ricchissimo di dettagli nel cuore rumoroso del centro: cortile, pietra scolpita e silenzio improvviso.",
     mustDo: true,
     fameLevel: 8,
     wonderLevel: 9,
@@ -1020,27 +989,26 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "20-45 min",
     tips: [
-      "Go respectfully; it is an active religious site.",
-      "The courtyard and carved details are the quick win.",
-      "Pair it with CEC Palace, Cărturești Carusel, and Caru' cu Bere."
+      "Entrare con rispetto: è un luogo religioso attivo.",
+      "Cortile e dettagli scolpiti sono il colpo rapido.",
+      "Abbinarlo a CEC, Cărturești e Caru' cu Bere."
     ],
     nearby: ["cec-palace", "carturesti-carusel", "caru-cu-bere", "lipscani"],
-    googleMapsUrl: directions(44.4316, 26.0982),
     website: "https://stavropoleos.ro/",
-    bestTime: "Morning calm or just before dinner",
-    parkingInfo: "Old Town walking stop; do not drive directly into this pocket.",
-    routeNote: "Tiny but top-tier cultural stop in the central Bucharest loop.",
+    bestTime: "Mattina calma o prima di cena",
+    parkingInfo: "Stop a piedi nel centro storico.",
+    routeNote: "Piccolo ma fortissimo culturalmente.",
     scenicValue: 8
-  },
-  {
+  }),
+  makeLocation({
     id: "carturesti-carusel",
     name: "Cărturești Carusel",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 5,
     category: ["CULTURE", "PHOTO SPOT", "HIDDEN GEM", "COFFEE", "MUST DO"],
     coordinates: { lat: 44.4318, lng: 26.1015 },
     description:
-      "A luminous multi-level bookstore inside a restored historic building. It is a fast, beautiful central stop that works for photos, gifts, coffee, or a heat/rain reset.",
+      "Libreria luminosa su più livelli dentro un edificio storico restaurato: foto, regali, caffè e pausa anti-caldo/pioggia.",
     mustDo: true,
     fameLevel: 8,
     wonderLevel: 7,
@@ -1048,83 +1016,80 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 20, currency: "EUR" },
     estimatedVisitTime: "25-50 min",
     tips: [
-      "It is photogenic, but be considerate inside.",
-      "Good rain or heat escape in the central walk.",
-      "Pair it with Old Town rather than making a separate transfer."
+      "Fotogenica, ma restare rispettosi dentro.",
+      "Ottima pausa se piove o fa caldo.",
+      "Sta nel loop Old Town, non serve spostamento separato."
     ],
     nearby: ["stavropoleos-monastery", "caru-cu-bere", "macca-vilacrosse-passage", "lipscani"],
-    googleMapsUrl: directions(44.4318, 26.1015),
     website: "https://carturesti.ro/librarii/carturesti-carusel-2",
-    bestTime: "Late afternoon or rainy break",
-    parkingInfo: "Old Town is best on foot.",
-    routeNote: "Bucharest day stop from the PPTX.",
+    bestTime: "Tardo pomeriggio o pausa pioggia",
+    parkingInfo: "Centro storico: meglio a piedi.",
+    routeNote: "Tappa centrale facile e molto scenografica.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "manucs-inn",
-    name: "Manuc's Inn",
-    city: "Bucharest",
+    name: "Hanul lui Manuc",
+    city: "Bucarest",
     day: 5,
     category: ["FOOD", "CULTURE", "HIDDEN GEM"],
     coordinates: { lat: 44.4307, lng: 26.1016 },
     description:
-      "One of Bucharest's historic inn courtyards, useful as a cultural food option near Old Town when the group wants atmosphere without adding transport.",
+      "Storico cortile di locanda nel centro, utile come opzione cibo con atmosfera vicino a Old Town.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 7,
     touristyLevel: 7,
     estimatedCost: { min: 12, max: 35, currency: "EUR" },
-    estimatedVisitTime: "45 min-1.5 hours",
+    estimatedVisitTime: "45 min-1,5 ore",
     tips: [
-      "Use it as a backup to Caru' cu Bere if reservations are tricky.",
-      "The courtyard is the move.",
-      "Best folded into the Old Town/Stavropoleos/Cărturești walk."
+      "Backup valido se Caru' cu Bere è pieno.",
+      "Il cortile è il pezzo forte.",
+      "Abbinarlo a Stavropoleos e Cărturești."
     ],
     nearby: ["carturesti-carusel", "stavropoleos-monastery", "lipscani", "caru-cu-bere"],
-    googleMapsUrl: directions(44.4307, 26.1016),
     website: "https://www.hanumanuc.ro/",
-    bestTime: "Lunch or early dinner",
-    parkingInfo: "Central pedestrian zone; walk or rideshare nearby.",
-    routeNote: "Atmospheric food backup in the Old Town loop.",
+    bestTime: "Pranzo o cena presto",
+    parkingInfo: "Zona pedonale centrale: taxi o camminata.",
+    routeNote: "Opzione food atmosferica nel loop Old Town.",
     scenicValue: 5
-  },
-  {
+  }),
+  makeLocation({
     id: "village-museum",
-    name: "Village Museum",
-    city: "Bucharest",
+    name: "Museo del Villaggio",
+    city: "Bucarest",
     day: 6,
     category: ["CULTURE", "RELAX", "PHOTO SPOT", "MUST DO"],
     coordinates: { lat: 44.4738, lng: 26.0767 },
     description:
-      "An open-air museum beside Herăstrău Park, showing traditional houses and village architecture from across Romania.",
+      "Museo all'aperto vicino a Herăstrău con case tradizionali e architetture rurali da tutta la Romania.",
     mustDo: true,
     fameLevel: 8,
     wonderLevel: 7,
     touristyLevel: 6,
     estimatedCost: { min: 4, max: 10, currency: "EUR" },
-    estimatedVisitTime: "1.5-2.5 hours",
+    estimatedVisitTime: "1,5-2,5 ore",
     tips: [
-      "Best on the relaxed Bucharest day.",
-      "Pair it with Herăstrău and Arcul de Triumf.",
-      "Good cultural stop without the heaviness of another monument."
+      "Perfetto nella giornata rilassata di Bucarest.",
+      "Abbinarlo a Herăstrău e Arcul de Triumf.",
+      "Cultura senza la pesantezza di un altro monumento."
     ],
     nearby: ["herastrau", "arcul-triumf", "therme-bucuresti", "calea-victoriei"],
-    googleMapsUrl: directions(44.4738, 26.0767),
     website: "https://muzeul-satului.ro/",
-    bestTime: "Morning or early afternoon",
-    parkingInfo: "Use rideshare or park around Herăstrău if driving is unavoidable.",
-    routeNote: "Relaxed Bucharest day stop from the PPTX.",
+    bestTime: "Mattina o primo pomeriggio",
+    parkingInfo: "Rideshare o parcheggi attorno a Herăstrău.",
+    routeNote: "Tappa culturale più rilassata a Bucarest.",
     scenicValue: 6
-  },
-  {
+  }),
+  makeLocation({
     id: "arcul-triumf",
     name: "Arcul de Triumf",
-    city: "Bucharest",
+    city: "Bucarest",
     day: 6,
     category: ["CULTURE", "PHOTO SPOT", "CITY"],
     coordinates: { lat: 44.4674, lng: 26.0783 },
     description:
-      "Bucharest's triumphal arch, close to Herăstrău and the Village Museum. Quick, iconic, and easy to fold into the north-city loop.",
+      "Arco di trionfo di Bucarest, vicino a Herăstrău e Village Museum. Rapido, iconico, facile da infilare nel loop nord.",
     mustDo: false,
     fameLevel: 8,
     wonderLevel: 5,
@@ -1132,17 +1097,16 @@ export const locations: Location[] = [
     estimatedCost: { min: 0, max: 0, currency: "EUR" },
     estimatedVisitTime: "10-25 min",
     tips: [
-      "Treat it as a quick photo stop.",
-      "Combine it with Herăstrău, not downtown.",
-      "Traffic circles make casual stopping awkward; use nearby walking paths."
+      "Trattarlo come stop foto veloce.",
+      "Abbinarlo a Herăstrău, non al centro.",
+      "Il traffico intorno rende scomodo fermarsi a caso."
     ],
     nearby: ["village-museum", "herastrau", "therme-bucuresti", "calea-victoriei"],
-    googleMapsUrl: directions(44.4674, 26.0783),
-    bestTime: "Before or after Herăstrău",
-    parkingInfo: "Better by taxi/rideshare or as part of the park walk.",
-    routeNote: "Relaxed Bucharest day stop from the PPTX.",
+    bestTime: "Prima o dopo Herăstrău",
+    parkingInfo: "Meglio taxi/rideshare o passeggiata dal parco.",
+    routeNote: "Foto rapida nel giorno rilassato.",
     scenicValue: 4
-  }
+  })
 ];
 
 export const locationById = new Map(locations.map((location) => [location.id, location]));

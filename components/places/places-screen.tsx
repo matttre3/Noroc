@@ -61,18 +61,18 @@ export function PlacesScreen() {
   return (
     <section className="min-h-[100dvh] px-4 pb-32 safe-pt">
       <div className="mx-auto max-w-5xl space-y-5">
-        <header className="relative overflow-hidden rounded-brutal-lg border-4 border-ink bg-blue p-4 text-white shadow-brutal-lg">
+        <header className="relative overflow-hidden rounded-brutal-lg border-4 border-ink bg-blue p-4 text-yellow shadow-brutal-lg">
           <div className="absolute -right-10 -top-10 size-32 rounded-full border-4 border-ink bg-yellow" />
-          <div className="absolute -bottom-10 right-12 size-24 rotate-12 rounded-brutal border-4 border-ink bg-pink" />
+          <div className="absolute -bottom-10 right-12 size-24 rotate-12 rounded-brutal border-4 border-ink bg-red" />
           <p className="relative flex items-center gap-2 text-[0.7rem] font-black uppercase tracking-widest">
             <Sparkles className="size-4" />
-            Curated explorer
+            Esplora luoghi
           </p>
           <h1 className="relative font-display text-6xl uppercase leading-none tracking-wide">
-            Places
+            Posti
           </h1>
           <p className="relative mt-2 max-w-xl text-sm font-bold leading-snug">
-            Search the whole trip like a deck of collectible travel cards. No infinite tourism sludge, only useful roadtrip picks.
+            Cerca in tutto il viaggio come in un mazzo di carte curate: niente turismo infinito, solo posti utili per il roadtrip.
           </p>
         </header>
 
@@ -82,9 +82,9 @@ export function PlacesScreen() {
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search castles, coffee, views..."
+              placeholder="Cerca castelli, caffè, viste..."
               className="pl-12"
-              aria-label="Search places"
+              aria-label="Cerca posti"
             />
           </div>
 
@@ -96,7 +96,7 @@ export function PlacesScreen() {
               className="shrink-0"
             >
               <Filter className="size-4" />
-              All
+              Tutto
             </Button>
             {placeFilters.map((filter) => (
               <button
@@ -108,11 +108,11 @@ export function PlacesScreen() {
                 {filter === "CHEAP" ? (
                   <span
                     className={cn(
-                      "inline-flex rounded-full border-3 border-ink bg-lime px-3 py-1 text-[0.68rem] font-black uppercase shadow-brutal-sm",
+                      "inline-flex rounded-full border-3 border-ink bg-yellow px-3 py-1 text-[0.68rem] font-black uppercase shadow-brutal-sm",
                       activeFilter === filter && "ring-4 ring-blue"
                     )}
                   >
-                    Cheap
+                    Economico
                   </span>
                 ) : (
                   <CategoryPill
@@ -127,10 +127,10 @@ export function PlacesScreen() {
           <div className="grid grid-cols-4 gap-1">
             {(
               [
-                ["best", "Best"],
-                ["wonder", "Wonder"],
-                ["distance", "Near"],
-                ["cheap", "Cheap"]
+                ["best", "Top"],
+                ["wonder", "Wow"],
+                ["distance", "Vicino"],
+                ["cheap", "Prezzo"]
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -139,7 +139,7 @@ export function PlacesScreen() {
                 onClick={() => setSortMode(mode)}
                 className={cn(
                   "rounded-full border-3 border-ink px-2 py-2 text-[0.62rem] font-black uppercase shadow-brutal-sm",
-                  sortMode === mode ? "bg-yellow" : "bg-white"
+                  sortMode === mode ? "bg-yellow" : "bg-yellow"
                 )}
               >
                 {label}
@@ -151,14 +151,14 @@ export function PlacesScreen() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-[0.7rem] font-black uppercase tracking-widest">
-              {filtered.length} curated cards
+              {filtered.length} schede curate
             </p>
             <h2 className="font-display text-5xl uppercase leading-none tracking-wide">
-              Travel deck
+              Mazzo viaggio
             </h2>
           </div>
           <div className="rounded-full border-3 border-ink bg-yellow px-4 py-2 text-xs font-black uppercase shadow-brutal-sm">
-            Sort: {sortMode}
+            Ordine: {sortLabel(sortMode)}
           </div>
         </div>
 
@@ -172,18 +172,25 @@ export function PlacesScreen() {
                 transition={{ type: "spring", stiffness: 260, damping: 28, delay: index * 0.025 }}
                 className="md:[&:nth-child(3n+2)]:translate-y-4"
               >
-                <LocationCard location={location} actionLabel="Map" />
+                <LocationCard location={location} actionLabel="Mappa" />
               </motion.div>
             ))}
           </div>
         ) : (
-          <div className="rounded-brutal border-4 border-ink bg-white p-5 text-lg font-black uppercase shadow-brutal">
-            No cards match that filter. The deck is curated, not bottomless.
+          <div className="rounded-brutal border-4 border-ink bg-yellow p-5 text-lg font-black uppercase shadow-brutal">
+            Nessuna scheda per questo filtro. Il mazzo è curato, non infinito.
           </div>
         )}
       </div>
     </section>
   );
+}
+
+function sortLabel(sortMode: SortMode) {
+  if (sortMode === "wonder") return "wow";
+  if (sortMode === "distance") return "vicino";
+  if (sortMode === "cheap") return "prezzo";
+  return "top";
 }
 
 function sortLocations(
